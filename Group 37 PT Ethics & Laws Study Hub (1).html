@@ -1,0 +1,2097 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Group 37 (جروب ٣٧) — Physical Therapy Profession Ethics & Laws</title>
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter + Cairo for crisp English & Arabic clinical readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'Cairo', 'system-ui', 'sans-serif'],
+            arabic: ['Cairo', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            clinical: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              500: '#14b8a6',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            },
+            slateink: {
+              850: '#162032',
+              900: '#0f172a',
+              950: '#090d16',
+            },
+          },
+          boxShadow: {
+            soft: '0 4px 20px -2px rgba(15, 23, 42, 0.06), 0 2px 6px -1px rgba(15, 23, 42, 0.04)',
+            card: '0 10px 30px -5px rgba(13, 148, 136, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04)',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Smooth scrolling and subtle custom scrollbars */
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Inter', 'Cairo', system-ui, sans-serif;
+    }
+    [dir="rtl"] body,
+    [dir="rtl"] {
+      font-family: 'Cairo', 'Inter', system-ui, sans-serif;
+    }
+    /* Custom subtle scrollbar for horizontal module pill strip */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    /* Print styling for deliverable documentation */
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      .print-only-expand {
+        display: block !important;
+      }
+      body {
+        background: #ffffff !important;
+        color: #0f172a !important;
+      }
+      .print-card {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slateink-950 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-teal-500 selection:text-white">
+  <!-- App Root Container -->
+  <div id="app" class="min-h-screen flex flex-col">
+    <!-- Top Sticky Clinical Header -->
+    <header class="sticky top-0 z-30 bg-white/95 dark:bg-slateink-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 no-print">
+      <div class="max-w-6xl mx-auto px-3 sm:px-6 py-3">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <!-- Brand & Group 37 Badge -->
+          <div class="flex items-center gap-2.5 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-teal-600 to-cyan-700 text-white flex items-center justify-center font-extrabold text-sm shadow-sm shrink-0">
+              G37
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 id="headerTitle" class="text-sm sm:text-base font-extrabold tracking-tight text-slate-900 dark:text-white truncate">
+                  PT Profession Ethics & Laws
+                </h1>
+                <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-200">
+                  Group 37 · جروب ٣٧
+                </span>
+              </div>
+              <p id="headerSubtitle" class="text-[11px] sm:text-xs text-slate-500 dark:text-slate-400 truncate">
+                Dr. Aya Khalil Lectures · Modules 1–6 Clinical Study Hub
+              </p>
+            </div>
+          </div>
+
+          <!-- Utility Controls: Language Toggle, Dark Mode, Deliverable Summary -->
+          <div class="flex items-center gap-1.5 sm:gap-2">
+            <!-- Bilingual / RTL Toggle -->
+            <button
+              id="langToggleBtn"
+              type="button"
+              onclick="toggleLanguage()"
+              class="px-2.5 py-2 rounded-xl text-xs font-bold border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-teal-50 dark:hover:bg-teal-900/30 text-slate-700 dark:text-slate-200 transition flex items-center gap-1.5"
+              title="Switch English / Arabic RTL"
+            >
+              <span id="langBadgeText">العربية (RTL)</span>
+            </button>
+
+            <!-- Theme Toggle -->
+            <button
+              id="themeToggleBtn"
+              type="button"
+              onclick="toggleTheme()"
+              class="p-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition"
+              aria-label="Toggle dark mode"
+              title="Toggle Light/Dark Mode"
+            >
+              <svg id="sunIcon" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+              </svg>
+              <svg id="moonIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+              </svg>
+            </button>
+
+            <!-- Deliverable Report Drawer/View Button -->
+            <button
+              id="reportBtn"
+              type="button"
+              onclick="openDeliverableModal()"
+              class="px-3 py-2 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition flex items-center gap-1.5"
+            >
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+              </svg>
+              <span id="reportBtnLabel" class="hidden sm:inline">Deliverable</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Compact Team & Score Telemetry Strip -->
+        <div id="telemetryBar" class="mt-2.5 pt-2.5 border-t border-slate-100 dark:border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="text-slate-500 dark:text-slate-400 font-medium shrink-0" id="studentLabel">Member / Lead:</span>
+            <button
+              type="button"
+              onclick="openDeliverableModal()"
+              class="font-bold text-teal-700 dark:text-teal-300 hover:underline truncate max-w-[170px] sm:max-w-xs text-start"
+              id="studentNameDisplay"
+            >
+              Group 37 Member (Tap to edit)
+            </button>
+          </div>
+          <div class="flex items-center gap-3 sm:gap-4">
+            <div class="flex items-center gap-1.5">
+              <span class="text-slate-500 dark:text-slate-400" id="masteryLabel">Modules Passed:</span>
+              <span id="masteryCount" class="font-extrabold text-slate-900 dark:text-white">0 / 6</span>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-slate-500 dark:text-slate-400" id="scoreLabel">Total Score:</span>
+              <span id="totalScoreDisplay" class="font-extrabold text-teal-600 dark:text-teal-400">0 / 180 (0%)</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Shell -->
+    <main class="flex-1 max-w-6xl w-full mx-auto px-3 sm:px-6 py-4 sm:py-6 space-y-5">
+      <!-- Group 37 Hero Overview Card -->
+      <section class="rounded-2xl bg-gradient-to-r from-teal-700 via-teal-800 to-slate-900 text-white p-4 sm:p-6 shadow-card relative overflow-hidden no-print">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="space-y-1.5 max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/15 backdrop-blur-sm text-[11px] font-bold tracking-wide">
+              <span id="heroBadge">Extracurricular Clinical Deliverable · جروب ٣٧</span>
+            </div>
+            <h2 id="heroTitle" class="text-lg sm:text-2xl font-extrabold leading-snug">
+              Physical Therapy Profession Ethics & Laws — Dr. Aya Khalil Lectures
+            </h2>
+            <p id="heroDesc" class="text-xs sm:text-sm text-teal-100 leading-relaxed">
+              Master all six core lectures with structured clinical summaries, real-world physical therapy scenarios, interactive case quizzes after every module, and an instant printable report for Group 37.
+            </p>
+          </div>
+
+          <!-- Overall Progress Gauge Box -->
+          <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-2xl p-3.5 sm:p-4 lg:w-72 shrink-0">
+            <div class="flex items-center justify-between text-xs font-bold mb-1.5">
+              <span id="overallProgressLabel">Overall Curriculum Progress</span>
+              <span id="overallProgressPct">0%</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-black/25 overflow-hidden mb-2.5">
+              <div id="overallProgressBar" class="h-full bg-emerald-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] text-teal-100">
+              <span id="unlockedInfo">Unlocked: Module 1</span>
+              <button
+                type="button"
+                onclick="openDeliverableModal()"
+                class="underline font-bold text-white hover:text-emerald-200"
+                id="viewReportLink"
+              >
+                Export Summary →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Module Tabs / Navigation Strip (Modules 1 to 6) -->
+      <nav aria-label="Modules 1 to 6" class="no-print">
+        <div id="moduleTabsContainer" class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </nav>
+
+      <!-- Active Module Workspace -->
+      <section id="moduleWorkspace" class="space-y-5">
+        <!-- Populated dynamically via JS -->
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slateink-900 py-4 px-4 text-center text-xs text-slate-500 dark:text-slate-400 no-print">
+      <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p id="footerLeft">Group 37 (جروب ٣٧) · Physical Therapy Ethics & Laws Study Companion</p>
+        <p id="footerRight">Based on Lectures 1–6 by Dr. Aya Khalil · Progress saved locally</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Deliverable & Group 37 Summary Modal -->
+  <div
+    id="deliverableModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/70 backdrop-blur-sm p-3 sm:p-5 overflow-y-auto"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div class="bg-white dark:bg-slateink-900 border border-slate-200 dark:border-slate-700 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl p-4 sm:p-6 space-y-5 my-auto">
+      <div class="flex items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-3.5 no-print">
+        <div>
+          <span class="inline-block px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-200 mb-1">
+            Group 37 · جروب ٣٧ Deliverable
+          </span>
+          <h3 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+            Extracurricular Documentation & Score Summary
+          </h3>
+        </div>
+        <button
+          type="button"
+          onclick="closeDeliverableModal()"
+          class="p-2 rounded-xl text-slate-500 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+          aria-label="Close modal"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Editable Group 37 Member & Team Info -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-slate-50 dark:bg-slate-800/60 p-3.5 sm:p-4 rounded-xl border border-slate-200/80 dark:border-slate-700/80 no-print">
+        <div>
+          <label for="inputMemberName" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1" id="labelMemberName">
+            Student / Contributor Name
+          </label>
+          <input
+            id="inputMemberName"
+            type="text"
+            placeholder="e.g., Omar Hassan — Group 37"
+            class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slateink-900 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+          />
+        </div>
+        <div>
+          <label for="inputGroupTag" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1" id="labelGroupTag">
+            Group / Section / Notes
+          </label>
+          <input
+            id="inputGroupTag"
+            type="text"
+            placeholder="جروب ٣٧ — Faculty of Physical Therapy"
+            class="w-full px-3 py-2 rounded-xl text-sm bg-white dark:bg-slateink-900 border border-slate-300 dark:border-slate-600 text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-teal-500"
+          />
+        </div>
+      </div>
+
+      <!-- Printable / Shareable Summary Sheet -->
+      <div id="printableSummaryCard" class="print-card rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slateink-950/60 p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800 pb-3">
+          <div>
+            <h4 class="text-base font-extrabold text-slate-900 dark:text-white" id="summarySheetHeading">
+              Group 37 (جروب ٣٧) — Ethics & Laws Completion Record
+            </h4>
+            <p class="text-xs text-slate-500 dark:text-slate-400" id="summaryMemberLine">
+              Contributor: Group 37 Member · جروب ٣٧ — Faculty of Physical Therapy
+            </p>
+          </div>
+          <div class="text-end">
+            <div class="text-xs text-slate-500 dark:text-slate-400" id="summaryTimestamp"></div>
+            <div id="summaryOverallBadge" class="text-sm font-extrabold text-teal-700 dark:text-teal-400"></div>
+          </div>
+        </div>
+
+        <!-- Module-by-Module Breakdown Table -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-xs sm:text-sm border-collapse text-start">
+            <thead>
+              <tr class="border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400">
+                <th class="py-2 pe-3 font-bold text-start" id="thModule">Module</th>
+                <th class="py-2 px-3 font-bold text-start" id="thStatus">Status</th>
+                <th class="py-2 ps-3 font-bold text-end" id="thScore">Quiz Score</th>
+              </tr>
+            </thead>
+            <tbody id="summaryTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/70">
+              <!-- Populated dynamically -->
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Key Takeaways Digest -->
+        <div class="bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/70 dark:border-teal-800/60 rounded-xl p-3.5 text-xs text-slate-700 dark:text-slate-300 space-y-1">
+          <div class="font-extrabold text-teal-800 dark:text-teal-300" id="digestTitle">
+            Deliverable Verification Note:
+          </div>
+          <p id="digestBody">
+            Completed in the Group 37 (جروب ٣٧) interactive study hub covering Dr. Aya Khalil's Lectures 1–6: Bioethics & Four Principles, C-L-A-S-S & Personality Colors, Special Patients & Occasions, Research & Patient Rights/Responsibilities, International Standards (Services & Practitioners), and 18 Qualifications & Decision Making.
+          </p>
+        </div>
+      </div>
+
+      <!-- Toast / Status Feedback Box inside Modal -->
+      <div id="modalFeedbackBox" class="hidden rounded-xl px-3.5 py-2.5 text-xs font-bold bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-200 dark:border-emerald-800"></div>
+
+      <!-- Action Buttons -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-100 dark:border-slate-800 no-print">
+        <button
+          type="button"
+          onclick="resetAllProgress()"
+          class="px-3.5 py-2 rounded-xl text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60 transition"
+          id="resetProgressBtn"
+        >
+          Reset Progress
+        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onclick="copyShareableSummary()"
+            class="px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 transition"
+            id="copySummaryBtn"
+          >
+            Copy Shareable Text
+          </button>
+          <button
+            type="button"
+            onclick="window.print()"
+            class="px-4 py-2 rounded-xl text-xs font-bold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition"
+            id="printSummaryBtn"
+          >
+            Print / Save PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Custom Non-Blocking Confirmation / Notice Bar for Reset -->
+  <div
+    id="confirmResetBanner"
+    class="fixed bottom-4 inset-x-4 z-50 hidden max-w-md mx-auto bg-slate-900 text-white border border-slate-700 rounded-2xl p-4 shadow-2xl no-print"
+  >
+    <p id="confirmResetText" class="text-xs sm:text-sm font-semibold mb-3">
+      Reset all Group 37 quiz scores and module progress back to Module 1?
+    </p>
+    <div class="flex items-center justify-end gap-2">
+      <button
+        type="button"
+        onclick="cancelReset()"
+        class="px-3 py-1.5 rounded-xl text-xs font-bold bg-slate-800 hover:bg-slate-700 text-slate-200"
+        id="cancelResetBtn"
+      >
+        Cancel
+      </button>
+      <button
+        type="button"
+        onclick="executeReset()"
+        class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-rose-600 hover:bg-rose-700 text-white"
+        id="confirmResetActionBtn"
+      >
+        Yes, Reset
+      </button>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * GROUP 37 (جروب ٣٧) — PHYSICAL THERAPY PROFESSION ETHICS & LAWS APP
+     * Based on Lectures 1 to 6 by Dr. Aya Khalil
+     * =========================================================================
+     */
+
+    const STORAGE_KEY = "group37_pt_ethics_state_v1";
+
+    // Curriculum Data: Modules 1 to 6 with structured bilingual summaries,
+    // clinical scenarios, key takeaways, and interactive case quizzes (3 questions x 10 pts = 30 pts/module, 180 total).
+    const MODULES_DATA = [
+      {
+        id: 1,
+        code: "M1",
+        enTitle: "Lecture 1: Introduction to Ethics in PT Practice",
+        arTitle: "المحاضرة ١: مقدمة في أخلاقيات ممارسة العلاج الطبيعي",
+        enSubtitle: "Ethics vs. Morals, Bioethics, Medical & PT Ethics, Four Principles, Veracity, Confidentiality & Informed Consent",
+        arSubtitle: "الأخلاقيات مقابل الأخلاق، البيوأخلاقيات، أخلاقيات الطب والعلاج الطبيعي، المبادئ الأربعة، الصدق، السرية والموافقة المستنيرة",
+        sections: [
+          {
+            enHeading: "Core Distinctions: Morals, Ethics, Bioethics, Medical & PT Ethics",
+            arHeading: "الفروق الجوهرية: الأخلاق، الأخلاقيات، البيوأخلاقيات، وأخلاقيات العلاج الطبيعي",
+            enPoints: [
+              "Morals: Personal, cultural, religious, and family beliefs about right and wrong formed over life.",
+              "Ethics: Systematic, reasoned standards/principles guiding professional conduct within a community or profession.",
+              "Bioethics: Interdisciplinary study of ethical issues arising in biological sciences, healthcare, and life technologies.",
+              "Medical & PT Ethics: Specific duties and virtues governing clinicians, patients, colleagues, and society in diagnosis, rehabilitation, movement restoration, and safe touch/exercise prescription."
+            ],
+            arPoints: [
+              "الأخلاق (Morals): معتقدات شخصية وثقافية ودينية وأسرية حول الصواب والخطأ تتشكل عبر الحياة.",
+              "الأخلاقيات (Ethics): معايير ومبادئ منهجية عقلانية تحكم السلوك المهني داخل المهنة والمجتمع.",
+              "البيوأخلاقيات (Bioethics): دراسة متعددة التخصصات للقضايا الأخلاقية في العلوم الحيوية والرعاية الصحية وتقنيات الحياة.",
+              "أخلاقيات الطب والعلاج الطبيعي: التزامات وفضائل مهنية تحكم علاقة المعالج بالمريض والزملاء والمجتمع أثناء التأهيل واستعادة الحركة والوصفة العلاجية."
+            ]
+          },
+          {
+            enHeading: "The Four Foundational Principles & Key Clinical Duties",
+            arHeading: "المبادئ الأربعة الأساسية والالتزامات الإكلينيكية المحورية",
+            enPoints: [
+              "Autonomy: Respecting the competent patient's right to make informed choices about their rehabilitation plan.",
+              "Non-Maleficence ('Do no harm'): Avoiding unnecessary pain, unsafe loading, falls, or harmful modalities.",
+              "Beneficence: Actively promoting patient well-being, functional recovery, and evidence-based progress.",
+              "Justice: Fair, equitable distribution of PT care, time, and resources without discrimination.",
+              "Veracity, Confidentiality & Informed Consent: Truthfulness in prognosis/progress, protecting private patient data, and obtaining voluntary informed consent after explaining risks, benefits, and alternatives."
+            ],
+            arPoints: [
+              "الاستقلالية (Autonomy): احترام حق المريض المؤهل في اتخاذ قرارات مستنيرة بشأن خطة التأهيل.",
+              "عدم الإضرار (Non-Maleficence): تجنب الألم غير المبرر أو الأحمال غير الآمنة أو السقوط أو الوسائل الضارة.",
+              "الإحسان / النفع (Beneficence): السعي الفعال لتحقيق مصلحة المريض والتعافي الوظيفي المبني على الدليل.",
+              "العدالة (Justice): التوزيع العادل والمتساوي لخدمات العلاج الطبيعي والوقت والموارد دون تمييز.",
+              "الصدق، السرية والموافقة المستنيرة: الصدق في التنبؤ بالنتائج والحالة، وحماية خصوصية بيانات المريض، والحصول على موافقة مستنيرة طوعية بعد توضيح المخاطر والفوائد والبدائل."
+            ]
+          }
+        ],
+        enScenario: {
+          title: "Clinical Scenario — Post-Knee Arthroplasty & Informed Consent",
+          body: "A 64-year-old patient in Group 37's clinic declines aggressive early knee flexion after total knee replacement due to fear of wound opening and severe pain. A junior therapist considers pushing range forcefully without explaining alternatives, while the patient asks if progress is behind schedule."
+        },
+        arScenario: {
+          title: "سيناريو إكلينيكي — ما بعد تغيير مفصل الركبة والموافقة المستنيرة",
+          body: "مريض يبلغ ٦٤ عاماً يرفض ثني الركبة المبكر العنيف بعد جراحة تغيير المفصل خوفاً من فتح الجرح والألم الشديد. يفكر معالج مبتدئ في زيادة المدى بقوة دون شرح البدائل، بينما يسأل المريض بصراحة إن كان تأخر عن الجدول المتوقع."
+        },
+        enTakeaways: [
+          "Respect Autonomy & Informed Consent: explain pain vs. harm, risks, benefits, and graded alternatives before hands-on mobilization.",
+          "Uphold Non-Maleficence & Beneficence together rather than forcing unsafe pain or abandoning therapy.",
+          "Practice Veracity honestly and compassionately while safeguarding Confidentiality."
+        ],
+        arTakeaways: [
+          "احترم الاستقلالية والموافقة المستنيرة: اشرح الفرق بين الألم والضرر والمخاطر والفوائد والبدائل المتدرجة قبل التحريك.",
+          "وازن بين عدم الإضرار والإحسان بدلاً من إحداث ألم ضار أو إهمال التأهيل.",
+          "التزم بالصدق بوضوح ورحمة مع الحفاظ الكامل على سرية المريض."
+        ],
+        quiz: [
+          {
+            enQ: "1. Which action best demonstrates Veracity and Informed Consent when a patient fears post-op knee mobilization?",
+            arQ: "١. أي تصرف يوضح الصدق والموافقة المستنيرة عندما يخشى المريض تحريك الركبة بعد الجراحة؟",
+            enOpts: [
+              "Telling the patient it won't hurt at all just to get them on the plinth",
+              "Explaining expected stretching discomfort vs. tissue harm, reviewing options/risks, and getting voluntary agreement",
+              "Proceeding with high-force bending while the patient looks away",
+              "Sharing the patient's surgical anxiety with other patients in the gym"
+            ],
+            arOpts: [
+              "إخبار المريض أنه لن يشعر بأي ألم مطلقاً لمجرد صعوده على السرير العلاجي",
+              "شرح الفرق بين انزعاج الإطالة المتوقع وضرر الأنسجة، ومراجعة الخيارات والمخاطر، والحصول على موافقة طوعية",
+              "الاستمرار في الثني بقوة عالية أثناء التفات المريض بعيداً",
+              "مشاركة قلق المريض الجراحي مع مرضى آخرين في صالة التأهيل"
+            ],
+            correct: 1,
+            enExp: "Informed consent requires clear explanation of benefits, risks, and alternatives, while veracity demands honest communication without deception.",
+            arExp: "الموافقة المستنيرة تتطلب شرح الفوائد والمخاطر والبدائل بوضوح، والصدق يقتضي مصارحة المريض دون تضليل."
+          },
+          {
+            enQ: "2. A physical therapist allocates extra supervised balance sessions to an elderly patient with high fall risk while maintaining fair access for all. Which principle leads this choice?",
+            arQ: "٢. يخصص أخصائي علاج طبيعي جلسات إشراف توازن إضافية لمريض مسن عالي الخطورة للسقوط مع الحفاظ على عدالة الإتاحة للجميع. أي مبدأ يقود هذا القرار؟",
+            enOpts: [
+              "Justice & Beneficence",
+              "Paternalism alone",
+              "Breach of confidentiality",
+              "Moral relativism"
+            ],
+            arOpts: [
+              "العدالة والإحسان (Justice & Beneficence)",
+              "الأبوية الطبية فقط",
+              "إفشاء السرية",
+              "النسبية الأخلاقية"
+            ],
+            correct: 0,
+            enExp: "Matching clinical need to prevent harm (Beneficence/Non-Maleficence) fairly across patients reflects Justice.",
+            arExp: "ملاءمة التدخل مع الاحتياج الإكلينيكي لمنع الضرر بعدالة بين المرضى يعكس مبدأ العدالة والإحسان."
+          },
+          {
+            enQ: "3. How do Morals primarily differ from Professional Ethics in physical therapy?",
+            arQ: "٣. بماذا تختلف الأخلاق الشخصية (Morals) أساساً عن الأخلاقيات المهنية (Ethics) في العلاج الطبيعي؟",
+            enOpts: [
+              "Morals are written hospital laws; Ethics are childhood memories",
+              "Morals stem from personal/cultural/religious values; Ethics are systematic standards guiding professional practice",
+              "There is no difference between them in bioethics",
+              "Ethics apply only to researchers, never clinicians"
+            ],
+            arOpts: [
+              "الأخلاق قوانين مستشفيات مكتوبة؛ والأخلاقيات ذكريات الطفولة",
+              "الأخلاق تنبع من قيم شخصية وثقافية ودينية؛ والأخلاقيات معايير منهجية توجه الممارسة المهنية",
+              "لا يوجد أي فرق بينهما في البيوأخلاقيات",
+              "الأخلاقيات تنطبق على الباحثين فقط وليس المعالجين"
+            ],
+            correct: 1,
+            enExp: "Morals reflect personal/cultural/religious convictions, whereas professional ethics establish structured standards for clinical conduct.",
+            arExp: "الأخلاق تعكس القناعات الشخصية والثقافية والدينية، بينما الأخلاقيات المهنية تضع معايير منظمة للسلوك الإكلينيكي."
+          }
+        ]
+      },
+      {
+        id: 2,
+        code: "M2",
+        enTitle: "Lecture 2: Healthcare Communication Ethics",
+        arTitle: "المحاضرة ٢: أخلاقيات التواصل في الرعاية الصحية",
+        enSubtitle: "7% Verbal, 38% Para-verbal, 55% Non-verbal (LPEOPS), Barriers, C-L-A-S-S Protocol & Personality Colors",
+        arSubtitle: "٧٪ لفظي، ٣٨٪ شبه لفظي، ٥٥٪ غير لفظي (LPEOPS)، معوقات التواصل، بروتوكول C-L-A-S-S وألوان الشخصيات",
+        sections: [
+          {
+            enHeading: "Communication Channels (7% / 38% / 55%) & LPEOPS Cues",
+            arHeading: "قنوات التواصل (٧٪ / ٣٨٪ / ٥٥٪) وإشارات LPEOPS غير اللفظية",
+            enPoints: [
+              "Verbal (7%): Actual words chosen—must be jargon-free, respectful, and clear.",
+              "Para-verbal (38%): Tone, pitch, pacing, volume, and pauses—conveys calm confidence or impatience.",
+              "Non-verbal (55%): Body language, posture, eye contact, and facial expressions.",
+              "LPEOPS Non-Verbal Cues: Looks (eye contact/gaze), Posture (open/engaged stance), Expressions (facial warmth/concern), Orientation (facing/positioning toward patient), Proximity (respectful physical distance/personal space), and Stance (body alignment & openness)."
+            ],
+            arPoints: [
+              "التواصل اللفظي (٧٪): الكلمات المختارة—يجب أن تكون واضحة ومحترمة وبعيدة عن المصطلحات المبهمة.",
+              "التواصل شبه اللفظي (٣٨٪): نبرة الصوت، طبقته، سرعته، علّوه، والوقفات—تعكس الطمأنينة أو نفاد الصبر.",
+              "التواصل غير اللفظي (٥٥٪): لغة الجسد، الوضعية، التواصل البصري، وتعبيرات الوجه.",
+              "إشارات LPEOPS غير اللفظية: النظرات (Looks)، الوضعية (Posture)، التعبيرات (Expressions)، التوجه نحو المريض (Orientation)، المسافة الشخصية الملائمة (Proximity)، وهيئة الوقوف/الجلسة (Stance)."
+            ]
+          },
+          {
+            enHeading: "Communication Barriers, C-L-A-S-S Protocol & Personality Colors",
+            arHeading: "معوقات التواصل، بروتوكول C-L-A-S-S وألوان الشخصيات",
+            enPoints: [
+              "Barriers: Medical jargon, pain/anxiety, noise/privacy deficits, cultural/language gaps, rushing, or interrupting.",
+              "C-L-A-S-S Protocol: Context (set calm, private environment & frame visit), Listening Skills (active/reflective listening without interruption), Acknowledge Emotions (validate feelings empathetically), Strategy (collaborative plan & clear next steps), Summary (confirm understanding & recap).",
+              "Personality Colors: Cool Blue (analytical, detail-oriented, values accuracy & data), Fiery Red (direct, decisive, results/action-driven), Earth Green (harmonious, patient, relationship & stability-focused), Sunshine Yellow (enthusiastic, expressive, social & optimistic)."
+            ],
+            arPoints: [
+              "معوقات التواصل: المصطلحات الطبية المعقدة، الألم أو القلق، الضوضاء أو ضعف الخصوصية، الفجوات الثقافية/اللغوية، الاستعجال أو المقاطعة.",
+              "بروتوكول C-L-A-S-S: السياق (Context)، مهارات الاستماع الفعال (Listening Skills)، الاعتراف بالمشاعر وتقديرها (Acknowledge Emotions)، الاستراتيجية والخطوات (Strategy)، والملخص والتأكيد (Summary).",
+              "ألوان الشخصيات: الأزرق البارد (Cool Blue: تحليلي ودقيق ويقدر البيانات)، الأحمر الناري (Fiery Red: مباشر وحاسم ويركز على النتائج)، الأخضر الترابي (Earth Green: هادئ ومتعاون ويركز على العلاقات والاستقرار)، الأصفر المشرق (Sunshine Yellow: حماسي واجتماعي ومتفائل)."
+            ]
+          }
+        ],
+        enScenario: {
+          title: "Clinical Scenario — Frustrated 'Fiery Red' vs. Analytical 'Cool Blue' Patient",
+          body: "During a busy outpatient afternoon, a patient who wants exact recovery timelines and biomechanical data (Cool Blue) and another impatient patient demanding rapid discharge (Fiery Red) both feel brushed off when a therapist speaks rapidly with crossed arms and clinical jargon."
+        },
+        arScenario: {
+          title: "سيناريو إكلينيكي — مريض «أحمر ناري» ومريض «أزرق بارد» في العيادة الخارجية",
+          body: "خلال فترة مزدحمة بالعيادة، يشعر مريض يطلب أرقاماً وجدولاً زمنياً دقيقاً للتعافي (أزرق بارد) ومريض آخر سريع ومستعجل للنتائج (أحمر ناري) بأنهما لم يُفهما جيداً عندما يتحدث المعالج بسرعة مع عقد الذراعين واستخدام مصطلحات مبهمة."
+        },
+        enTakeaways: [
+          "Align 7% words, 38% tone/pace, and 55% LPEOPS body cues so your message feels genuine and respectful.",
+          "Apply C-L-A-S-S systematically: Context → Listening → Acknowledge Emotions → Strategy → Summary.",
+          "Adapt communication style to Cool Blue, Fiery Red, Earth Green, and Sunshine Yellow preferences ethically."
+        ],
+        arTakeaways: [
+          "اجعل الكلمات (٧٪) والنبرة (٣٨٪) وإشارات LPEOPS الجسدية (٥٥٪) متناغمة وصادقة.",
+          "طبق بروتوكول C-L-A-S-S بترتيب: السياق ← الاستماع ← تقدير المشاعر ← الاستراتيجية ← الملخص.",
+          "كيّف أسلوب الشرح بمرونة أخلاقية مع أنماط الأزرق والأحمر والأخضر والأصفر."
+        ],
+        quiz: [
+          {
+            enQ: "1. In Dr. Aya Khalil's communication breakdown, what do the 7% / 38% / 55% proportions represent?",
+            arQ: "١. في تقسيم التواصل لدى د. آية خليل، ماذا تمثل النسب ٧٪ / ٣٨٪ / ٥٥٪؟",
+            enOpts: [
+              "7% Verbal, 38% Para-verbal, 55% Non-verbal",
+              "55% Verbal, 38% Non-verbal, 7% Para-verbal",
+              "38% Verbal, 55% Para-verbal, 7% Non-verbal",
+              "7% Non-verbal, 38% Verbal, 55% Para-verbal"
+            ],
+            arOpts: [
+              "٧٪ لفظي، ٣٨٪ شبه لفظي، ٥٥٪ غير لفظي",
+              "٥٥٪ لفظي، ٣٨٪ غير لفظي، ٧٪ شبه لفظي",
+              "٣٨٪ لفظي، ٥٥٪ شبه لفظي، ٧٪ غير لفظي",
+              "٧٪ غير لفظي، ٣٨٪ لفظي، ٥٥٪ شبه لفظي"
+            ],
+            correct: 0,
+            enExp: "Verbal words account for 7%, para-verbal vocal qualities for 38%, and non-verbal cues for 55%.",
+            arExp: "الكلمات اللفظية تمثل ٧٪، والخصائص شبه اللفظية ٣٨٪، والإشارات غير اللفظية ٥٥٪."
+          },
+          {
+            enQ: "2. After setting Context and actively Listening, what is the third step ('A') in the C-L-A-S-S protocol?",
+            arQ: "٢. بعد تهيئة السياق (Context) والاستماع الفعال (Listening)، ما الخطوة الثالثة (A) في بروتوكول C-L-A-S-S؟",
+            enOpts: [
+              "Assign homework immediately",
+              "Acknowledge Emotions",
+              "Ask for billing payment",
+              "Alter discharge date"
+            ],
+            arOpts: [
+              "تكليف المريض بالتمارين فوراً",
+              "الاعتراف بالمشاعر وتقديرها (Acknowledge Emotions)",
+              "المطالبة بالرسوم المالية",
+              "تعديل موعد الخروج"
+            ],
+            correct: 1,
+            enExp: "C-L-A-S-S stands for Context, Listening Skills, Acknowledge Emotions, Strategy, and Summary.",
+            arExp: "بروتوكول C-L-A-S-S يرمز إلى: السياق، مهارات الاستماع، تقدير المشاعر، الاستراتيجية، والملخص."
+          },
+          {
+            enQ: "3. Which personality color typically prefers concise, direct, action-oriented outcomes while a 'Cool Blue' prefers structured evidence and details?",
+            arQ: "٣. أي لون شخصية يفضل غالباً المباشرة والتركيز على النتائج السريعة، بينما يفضل «الأزرق البارد» الدقة والتفاصيل والأدلة؟",
+            enOpts: [
+              "Fiery Red",
+              "Sunshine Yellow",
+              "Earth Green",
+              "Cool Blue only"
+            ],
+            arOpts: [
+              "الأحمر الناري (Fiery Red)",
+              "الأصفر المشرق (Sunshine Yellow)",
+              "الأخضر الترابي (Earth Green)",
+              "الأزرق البارد فقط"
+            ],
+            correct: 0,
+            enExp: "Fiery Red communicates directly and focuses on rapid results/action, whereas Cool Blue values analytical precision and details.",
+            arExp: "الأحمر الناري يتسم بالمباشرة والتركيز على النتائج السريعة، بينما يفضل الأزرق البارد الدقة والتحليل والتفاصيل."
+          }
+        ]
+      },
+      {
+        id: 3,
+        code: "M3",
+        enTitle: "Lecture 3: Special Patients & Special Occasions",
+        arTitle: "المحاضرة ٣: أخلاقيات التواصل مع حالات ومواقف خاصة",
+        enSubtitle: "Blind, Deaf, Speechless, Elderly, Children, Adolescents, Intellectual Disability, Skin Conditions & 7 Tough Occasions",
+        arSubtitle: "المكفوف، الأصم، فاقد النطق، المسن، الأطفال، المراهقون، الإعاقة الذهنية، الأمراض الجلدية و٧ مواقف صعبة",
+        sections: [
+          {
+            enHeading: "Communicating with Special Patient Groups",
+            arHeading: "التواصل مع الفئات الخاصة من المرضى",
+            enPoints: [
+              "Blind / Visually Impaired: Announce yourself/entry, use clear verbal cues & tactile guidance (with permission), never move objects without telling them.",
+              "Deaf / Hearing Impaired: Face the patient directly, ensure good lighting for lip-reading if used, avoid shouting, use interpreter/written/visual aids when needed.",
+              "Speechless / Aphasic: Give extra time without rushing or finishing sentences prematurely; use yes/no, boards, gestures, and respectful tone.",
+              "Old Aged, Children & Adolescents: Check hearing/vision/pacing for older adults; use age-appropriate play/simple language for children; respect privacy and autonomy for adolescents.",
+              "Mentally Retarded (Intellectual Disability) & Skin Disease: Speak respectfully as an adult/person first using simple concrete steps; never show disgust or stigma toward skin lesions while maintaining infection control."
+            ],
+            arPoints: [
+              "المكفوف / ضعيف البصر: عرّف بنفسك عند الدخول، استخدم وصفاً لفظياً واضحاً وتوجيهاً لمسياً بإذن، ولا تغير مكان الأشياء دون إخباره.",
+              "الأصم / ضعيف السمع: واجه المريض مباشرة في إضاءة جيدة، تجنب الصراخ، واستعن بمترجم لغة إشارة أو الكتابة أو الوسائل البصرية.",
+              "فاقد النطق / الحبسة الكلامية: امنحه وقتاً كافياً دون استعجال أو مقاطعة، واستخدم أسئلة نعم/لا أو لوحات الإشارة باحترام.",
+              "المسنون، الأطفال والمراهقون: راعِ السمع والبصر والسرعة للمسنين؛ وبسّط اللغة واللعب للأطفال؛ واحترم الخصوصية والاستقلالية للمراهقين.",
+              "الإعاقة الذهنية والأمراض الجلدية: خاطب الشخص باحترام وبخطوات بسيطة واضحة؛ ولا تُظهر نفوراً أو وصماً تجاه الحالات الجلدية مع الالتزام بالوقاية."
+            ]
+          },
+          {
+            enHeading: "Handling Special & Challenging Clinical Occasions",
+            arHeading: "التعامل مع المواقف والمناسبات الإكلينيكية الخاصة",
+            enPoints: [
+              "Patient Refusal & Uncommunicative Patient: Explore reasons calmly, address fears/barriers, document refusal objectively without coercion.",
+              "Angry / Aggressive Patient: Prioritize safety, stay calm with non-defensive posture, validate frustration without accepting abuse.",
+              "Unknown Questions & Other Patients' Programs: Admit what you don't know honestly and verify with senior/evidence rather than guessing; never disclose another patient's rehab plan (confidentiality).",
+              "Personal Life of PT & Conveying Bad News: Keep boundaries professional/appropriate (avoid oversharing); break bad news empathetically in a private setting with clear support."
+            ],
+            arPoints: [
+              "رفض المريض أو المريض غير المتجاوب: استكشف الأسباب بهدوء، عالج المخاوف، ووثّق الرفض بموضوعية دون إجبار.",
+              "المريض الغاضب أو العنيف: اجعل السلامة أولوية، وحافظ على هدوئك وثباتك دون استفزاز أو قبول للإيذاء.",
+              "الأسئلة غير المعروفة وبرامج المرضى الآخرين: اعترف بعدم معرفتك بصدق وتحقق من المرجع أو المشرف ولا تخمّن؛ ولا تفشِ برامج مرضى آخرين التزاماً بالسرية.",
+              "الحياة الشخصية للمعالج ونقل الأخبار السيئة: حافظ على الحدود المهنية المناسبة؛ وانقل الأخبار السيئة بتعاطف وخصوصية ودعم واضح."
+            ]
+          }
+        ],
+        enScenario: {
+          title: "Clinical Scenario — Angry Family, Refusal & Bad News in Rehab",
+          body: "A patient with recent neurological deficit refuses gait training and becomes angry, asking why another patient walks faster and asking the PT about their personal weekend plans while also needing honest feedback on slow recovery."
+        },
+        arScenario: {
+          title: "سيناريو إكلينيكي — رفض العلاج، انفعال، سؤال عن مريض آخر ونقل خبر سيئ",
+          body: "مريض حديث الإصابة بعجز عصبي يرفض تدريب المشي وينفعل، ويسأل لماذا يمشي مريض آخر أسرع منه، ويسأل المعالج عن حياته الشخصية في عطلة نهاية الأسبوع، بينما يحتاج لتوضيح صادق حول بطء التحسن."
+        },
+        enTakeaways: [
+          "Tailor communication to sensory, cognitive, developmental, and dermatological needs without stigma or condescension.",
+          "Protect other patients' confidentiality and never fabricate answers to unknown clinical questions.",
+          "Deliver bad news compassionately in private and manage refusal or anger with calm boundaries and safety."
+        ],
+        arTakeaways: [
+          "كيّف التواصل مع الاحتياجات الحسية والمعرفية والعمرية والجلدية دون وصم أو استعلاء.",
+          "احفظ سرية برامج المرضى الآخرين ولا تختلق إجابات عند مواجهة سؤال غير معروف.",
+          "انقل الأخبار السيئة بتعاطف وخصوصية وتعامل مع الرفض أو الغضب بهدوء وأمان وحدود مهنية."
+        ],
+        quiz: [
+          {
+            enQ: "1. A patient asks about another patient's exercise intensity and recovery speed. What is the ethical PT response?",
+            arQ: "١. يسأل مريض عن شدة تمارين مريض آخر وسرعة تعافيه. ما الاستجابة الأخلاقية السليمة لأخصائي العلاج الطبيعي؟",
+            enOpts: [
+              "Share the other patient's full chart to prove fairness",
+              "Explain that every rehabilitation program is individualized and protect the other patient's confidentiality",
+              "Compare both patients loudly in front of the clinic",
+              "Give a vague guess about the other patient's diagnosis"
+            ],
+            arOpts: [
+              "مشاركة ملف المريض الآخر كاملاً لإثبات العدالة",
+              "توضيح أن كل برنامج تأهيلي فردي ومخصص والحفاظ على سرية بيانات المريض الآخر",
+              "مقارنة المريضين بصوت مرتفع أمام الجميع في العيادة",
+              "إعطاء تخمين مبهم حول تشخيص المريض الآخر"
+            ],
+            correct: 1,
+            enExp: "Every patient's rehab plan is individualized, and disclosing another patient's condition violates confidentiality.",
+            arExp: "كل برنامج تأهيلي فردي ومخصص، والإفصاح عن حالة مريض آخر يخرق مبدأ السرية."
+          },
+          {
+            enQ: "2. When a patient asks a clinical question you do not know the answer to, what should you do?",
+            arQ: "٢. عندما يوجه مريض سؤالاً إكلينيكياً لا تعرف إجابته، ماذا يجب أن تفعل؟",
+            enOpts: [
+              "Invent a confident answer so you look experienced",
+              "Acknowledge you don't have the exact answer right now, check evidence/senior clinician, and follow up accurately",
+              "Ignore the question and change the subject abruptly",
+              "Tell the patient to stop asking questions"
+            ],
+            arOpts: [
+              "اختلاق إجابة واثقة لتبدو أكثر خبرة",
+              "الاعتراف بعدم توفر الإجابة الدقيقة حالياً، والرجوع للدليل أو المشرف ثم المتابعة بدقة",
+              "تجاهل السؤال وتغيير الموضوع فجأة",
+              "مطالبة المريض بالتوقف عن طرح الأسئلة"
+            ],
+            correct: 1,
+            enExp: "Honesty about knowledge limits plus evidence-based verification protects patient safety and trust.",
+            arExp: "الصدق في حدود المعرفة مع التحقق من المرجع أو المشرف يحمي سلامة المريض وثقته."
+          },
+          {
+            enQ: "3. Which practice best supports communicating with a blind patient during mobility training?",
+            arQ: "٣. أي ممارسة تدعم التواصل الأمثل مع مريض كفيف أثناء التدريب الحركي؟",
+            enOpts: [
+              "Approaching silently from behind and moving chairs without saying anything",
+              "Announcing your presence, using clear descriptive language, and asking permission before tactile guidance",
+              "Speaking in loud shouts from across the room",
+              "Relying only on hand gestures"
+            ],
+            arOpts: [
+              "الاقتراب بصمت من الخلف وتحريك الكراسي دون إخبار المريض",
+              "التعريف بوجودك، واستخدام وصف لفظي واضح، واستئذانه قبل التوجيه اللمسي",
+              "التحدث بصوت مرتفع جداً من آخر الغرفة",
+              "الاعتماد على الإشارات اليدوية فقط"
+            ],
+            correct: 1,
+            enExp: "Clear verbal orientation, safe environment cues, and consented tactile guidance promote autonomy and safety for blind patients.",
+            arExp: "التوجيه اللفظي الواضح وتوضيح البيئة والتوجيه اللمسي بالاستئذان يعزز أمان واستقلالية المريض الكفيف."
+          }
+        ]
+      },
+      {
+        id: 4,
+        code: "M4",
+        enTitle: "Lecture 4: Research Ethics, Patient Rights & Responsibilities",
+        arTitle: "المحاضرة ٤: أخلاقيات البحث العلمي وحقوق ومسؤوليات المريض",
+        enSubtitle: "Research Definition & Importance, EC & IRB, Belmont Report (1979), 6 Norms, Misconduct, 5 Rights & 10 Responsibilities",
+        arSubtitle: "تعريف البحث وأهميته، اللجان الأخلاقية IRB، تقرير بلمونت ١٩٧٩، ٦ معايير، سوء السلوك البحثي، ٥ حقوق و١٠ مسؤوليات",
+        sections: [
+          {
+            enHeading: "Research Ethics, EC/IRB, Belmont Report (1979), 6 Norms & Misconduct",
+            arHeading: "أخلاقيات البحث، EC/IRB، تقرير بلمونت ١٩٧٩، ٦ معايير وسوء السلوك البحثي",
+            enPoints: [
+              "Research & Why Ethics Matters: Systematic investigation to generate generalizable knowledge; ethics prevents exploitation, harm, and false clinical claims.",
+              "Ethics Committee (EC) & Institutional Review Board (IRB): Independent review bodies protecting human participants' rights, safety, welfare, and informed consent before research starts.",
+              "Belmont Report (1979): Three pillars—Respect for Persons (autonomy & extra protection for vulnerable groups), Beneficence (maximize benefits & minimize harm), and Justice (fair selection & burden/benefit sharing).",
+              "Six Norms of Research: Honesty, Objectivity, Integrity, Carefulness, Openness/Transparency, and Respect for Intellectual Property/Confidentiality.",
+              "Research Misconduct: Fabrication (making up data/results), Falsification (manipulating equipment/processes/data to misrepresent results), and Plagiarism (appropriating another's ideas, words, or data without proper credit)."
+            ],
+            arPoints: [
+              "البحث وأهمية الأخلاقيات: تقصٍ منهجي لإنتاج معرفة قابلة للتعميم؛ والأخلاقيات تمنع الاستغلال والضرر والادعاءات الإكلينيكية المضللة.",
+              "لجنة الأخلاقيات (EC) ومجلس المراجعة المؤسسية (IRB): لجان مستقلة لحماية حقوق المشاركين وسلامتهم ورفاهيتهم وموافقتهم المستنيرة قبل بدء البحث.",
+              "تقرير بلمونت (١٩٧٩): ٣ ركائز—احترام الأشخاص (الاستقلالية وحماية الفئات المستضعفة)، الإحسان (تعظيم الفوائد وتقليل الضرر)، والعدالة (الاختيار العادل وتقاسم الأعباء والمنافع).",
+              "المعايير الستة للبحث العلمي: الأمانة، الموضوعية، النزاهة، الدقة/العناية، الانفتاح/الشفافية، واحترام الملكية الفكرية والسرية.",
+              "سوء السلوك البحثي: التلفيق (اختلاق بيانات أو نتائج غير حقيقية)، التزييف (تحريف الأجهزة أو الإجراءات أو البيانات لتغيير النتائج)، والانتحال/السرقة العلمية (نسب أفكار أو كلمات أو بيانات الغير دون توثيق)."
+            ]
+          },
+          {
+            enHeading: "Five Patient Rights & Ten Patient Responsibilities",
+            arHeading: "حقوق المريض الخمسة ومسؤوليات المريض العشر",
+            enPoints: [
+              "5 Core Patient Rights: (1) Respectful, dignified, non-discriminatory care; (2) Informed consent & clear information on diagnosis/treatment/alternatives; (3) Privacy & confidentiality; (4) Safety & quality care; (5) Access to records/complaint & grievance channels.",
+              "10 Patient Responsibilities: Providing accurate health history; following agreed care plans or communicating difficulties; respecting clinicians, staff & other patients; keeping appointments/timely cancellation; honoring financial/insurance duties; safeguarding personal belongings; refraining from disruptive/unsafe behavior; reporting changes in symptoms; respecting clinic rules/no recording without permission; participating actively in rehabilitation."
+            ],
+            arPoints: [
+              "حقوق المريض الخمسة: (١) رعاية محترمة وكريمة دون تمييز؛ (٢) الموافقة المستنيرة ومعلومات واضحة عن التشخيص والعلاج والبدائل؛ (٣) الخصوصية والسرية؛ (٤) الأمان وجودة الرعاية؛ (٥) الوصول للمعلومات/السجلات والشكاوى والمقترحات.",
+              "مسؤوليات المريض العشر: تقديم تاريخ صحي دقيق؛ الالتزام بالخطة المتفق عليها أو إبلاغ الصعوبات؛ احترام الفريق الطبي والمرضى الآخرين؛ الالتزام بالمواعيد أو الإلغاء المسبق؛ الوفاء بالالتزامات المالية/التأمينية؛ الحفاظ على المقتنيات الشخصية؛ تجنب السلوك المخل أو غير الآمن؛ الإبلاغ عن تغير الأعراض؛ احترام قواعد العيادة ومنع التصوير دون إذن؛ والمشاركة الفعالة في التأهيل."
+            ]
+          }
+        ],
+        enScenario: {
+          title: "Clinical Scenario — Rehab Outcomes Study & Missing Drop-Out Data",
+          body: "In a Group 37 clinical study on low-back rehabilitation, a team member considers altering pain scores of two drop-out participants so statistical significance improves, and pastes text from a published paper without quotation or citation."
+        },
+        arScenario: {
+          title: "سيناريو إكلينيكي — دراسة نتائج تأهيل أسفل الظهر وتعديل البيانات والانتحال",
+          body: "في دراسة بحثية لفريق جروب ٣٧ حول تأهيل أسفل الظهر، يفكر أحد الأعضاء في تعديل درجات الألم لمشاركين منسحبين لتحسين الدلالة الإحصائية، وينسخ فقرة من بحث منشور دون علامات اقتباس أو توثيق."
+        },
+        enTakeaways: [
+          "Obtain EC/IRB approval and informed consent while upholding Belmont's Respect, Beneficence, and Justice.",
+          "Never commit Fabrication, Falsification, or Plagiarism; practice all 6 research norms with rigor.",
+          "Balance the 5 Patient Rights with the 10 Patient Responsibilities for safe, accountable care."
+        ],
+        arTakeaways: [
+          "احصل على موافقة EC/IRB والموافقة المستنيرة والتزم بركائز بلمونت الثلاث: الاحترام والإحسان والعدالة.",
+          "تجنب تماماً التلفيق والتزييف والانتحال، والتزم بالمعايير الستة للبحث العلمي.",
+          "وازن بين حقوق المريض الخمسة ومسؤولياته العشر لتحقيق رعاية آمنة ومسؤولة."
+        ],
+        quiz: [
+          {
+            enQ: "1. Changing or omitting trial data points to make rehabilitation results look more favorable is an example of:",
+            arQ: "١. تعديل أو حذف بيانات تجريبية لجعل نتائج التأهيل تبدو أفضل يُعد مثالاً على:",
+            enOpts: [
+              "Falsification",
+              "Belmont Justice",
+              "Informed Consent",
+              "Peer Transparency"
+            ],
+            arOpts: [
+              "التزييف (Falsification)",
+              "عدالة بلمونت",
+              "الموافقة المستنيرة",
+              "الشفافية العلمية"
+            ],
+            correct: 0,
+            enExp: "Falsification involves manipulating research materials, equipment, processes, or changing/omitting data so results are not accurately represented.",
+            arExp: "التزييف (Falsification) هو تحريف المواد أو الأجهزة أو الإجراءات أو تغيير/حذف البيانات بحيث لا تُعرض النتائج بدقة."
+          },
+          {
+            enQ: "2. Which three core principles anchor the 1979 Belmont Report?",
+            arQ: "٢. ما المبادئ الثلاثة الأساسية التي يرتكز عليها تقرير بلمونت (Belmont Report ١٩٧٩)؟",
+            enOpts: [
+              "Respect for Persons, Beneficence, and Justice",
+              "Profitability, Speed, and Secrecy",
+              "Authority, Obedience, and Hierarchy",
+              "Autonomy, Marketing, and Competition"
+            ],
+            arOpts: [
+              "احترام الأشخاص، الإحسان، والعدالة",
+              "الربحية، السرعة، والسرية",
+              "السلطة، الطاعة، والتسلسل الهرمي",
+              "الاستقلالية، التسويق، والمنافسة"
+            ],
+            correct: 0,
+            enExp: "The Belmont Report (1979) establishes Respect for Persons, Beneficence, and Justice as core ethical principles for human subjects research.",
+            arExp: "يحدد تقرير بلمونت (١٩٧٩) احترام الأشخاص والإحسان والعدالة كركائز أخلاقية لأبحاث المشاركين من البشر."
+          },
+          {
+            enQ: "3. Which statement reflects a Patient Responsibility rather than a Patient Right?",
+            arQ: "٣. أي عبارة تعبر عن «مسؤولية من مسؤوليات المريض» وليس «حقاً من حقوقه»؟",
+            enOpts: [
+              "Providing truthful health history and keeping or timely canceling scheduled sessions",
+              "Being treated with dignity without discrimination",
+              "Having medical records kept confidential",
+              "Receiving information on treatment risks and alternatives"
+            ],
+            arOpts: [
+              "تقديم تاريخ صحي صادق والالتزام بالمواعيد أو إلغائها مسبقاً في الوقت المناسب",
+              "المعاملة بكرامة واحترام دون تمييز",
+              "الحفاظ على سرية السجلات الطبية",
+              "الحصول على معلومات حول مخاطر العلاج وبدائله"
+            ],
+            correct: 0,
+            enExp: "Accurate history disclosure and appointment adherence/timely notice are key patient responsibilities.",
+            arExp: "تقديم التاريخ الصحي بدقة والالتزام بالحضور أو الإلغاء المبكر من أبرز مسؤوليات المريض."
+          }
+        ]
+      },
+      {
+        id: 5,
+        code: "M5",
+        enTitle: "Lecture 5: International Standards for PT Services & Practitioners",
+        arTitle: "المحاضرة ٥: المعايير الدولية لخدمات وممارسي العلاج الطبيعي",
+        enSubtitle: "Part I: 12 Standards for Physical Therapy Services · Part II: 10 Standards for Physical Therapy Practitioners",
+        arSubtitle: "الجزء الأول: ١٢ معياراً لخدمات العلاج الطبيعي · الجزء الثاني: ١٠ معايير لممارسي العلاج الطبيعي",
+        sections: [
+          {
+            enHeading: "Part I — Standards 1–12 for Physical Therapy Services",
+            arHeading: "الجزء الأول — المعايير ١ إلى ١٢ لخدمات العلاج الطبيعي",
+            enPoints: [
+              "Service standards ensure safe, quality, accessible, and well-governed PT delivery (Standards 1–12):",
+              "1. Mission, vision & ethical policy aligned with community needs.",
+              "2. Organizational structure, clear roles & governance.",
+              "3. Qualified staffing & appropriate therapist-to-patient ratios.",
+              "4. Safe, accessible, well-maintained facilities & equipment.",
+              "5. Infection control, emergency readiness & environmental safety.",
+              "6. Patient-centered assessment, care planning & documented outcomes.",
+              "7. Informed consent, privacy & confidentiality systems.",
+              "8. Continuity of care, referral pathways & discharge planning.",
+              "9. Quality improvement, risk management & incident reporting.",
+              "10. Health records & information management security.",
+              "11. Continuing education & competency support for staff.",
+              "12. Community engagement, equity & ethical billing/administration."
+            ],
+            arPoints: [
+              "معايير الخدمات تضمن تقديم علاج طبيعي آمن وجودته عالية وسهل الوصول ومُدار بحوكمة سليمة (المعايير ١–١٢):",
+              "١. رسالة ورؤية وسياسة أخلاقية تلبي احتياجات المجتمع.",
+              "٢. هيكل تنظيمي وأدوار واضحة وحوكمة مؤسسية.",
+              "٣. كوادر مؤهلة ونسب مناسبة بين المعالجين والمرضى.",
+              "٤. مرافق وأجهزة آمنة وسهلة الوصول ومُصانة بانتظام.",
+              "٥. مكافحة العدوى، الجاهزية للطوارئ، والسلامة البيئية.",
+              "٦. تقييم متمركز حول المريض، خطة رعاية، وتوثيق النتائج.",
+              "٧. أنظمة الموافقة المستنيرة والخصوصية والسرية.",
+              "٨. استمرارية الرعاية، مسارات الإحالة، والتخطيط للخروج.",
+              "٩. تحسين الجودة، إدارة المخاطر، والإبلاغ عن الحوادث/الأخطاء.",
+              "١٠. أمن إدارة السجلات والمعلومات الصحية.",
+              "١١. دعم التعليم المستمر والكفاءة المهنية للفريق.",
+              "١٢. خدمة المجتمع، العدالة، والشفافية الإدارية والمالية."
+            ]
+          },
+          {
+            enHeading: "Part II — Standards 1–10 for Physical Therapy Practitioners",
+            arHeading: "الجزء الثاني — المعايير ١ إلى ١٠ لممارسي العلاج الطبيعي",
+            enPoints: [
+              "Practitioner standards define individual professional accountability (Standards 1–10):",
+              "1. Ethical conduct, integrity & respect for human dignity.",
+              "2. Legal compliance & scope-of-practice boundaries.",
+              "3. Clinical competence, evidence-based practice & lifelong learning.",
+              "4. Comprehensive assessment & individualized clinical judgment.",
+              "5. Safe, effective intervention & ongoing monitoring/re-evaluation.",
+              "6. Therapeutic communication & collaborative partnership with patients/families.",
+              "7. Accurate, timely, confidential documentation.",
+              "8. Interprofessional teamwork, delegation supervision & referral.",
+              "9. Personal health, fitness to practice & self-awareness.",
+              "10. Leadership, advocacy & advancement of the PT profession."
+            ],
+            arPoints: [
+              "معايير الممارسين تحدد المساءلة المهنية الفردية للأخصائي (المعايير ١–١٠):",
+              "١. السلوك الأخلاقي، النزاهة، واحترام الكرامة الإنسانية.",
+              "٢. الالتزام القانوني وحدود نطاق الممارسة المهنية.",
+              "٣. الكفاءة الإكلينيكية، الممارسة المبنية على الدليل، والتعلم المستمر.",
+              "٤. التقييم الشامل والحكم الإكلينيكي الفردي الدقيق.",
+              "٥. التدخل الآمن والفعال والمتابعة وإعادة التقييم المستمرة.",
+              "٦. التواصل العلاجي والشراكة التعاونية مع المريض والأسرة.",
+              "٧. التوثيق الدقيق والآمن والمنضبط زمنياً.",
+              "٨. العمل الجماعي متعدد التخصصات، الإشراف على التفويض، والإحالة.",
+              "٩. الصحة الشخصية، اللياقة للممارسة، والوعي بالذات.",
+              "١٠. القيادة، الدفاع عن المهنة، وتطوير العلاج الطبيعي."
+            ]
+          }
+        ],
+        enScenario: {
+          title: "Clinical Scenario — Uncalibrated Electrotherapy & Incomplete Charting",
+          body: "In a rehabilitation center, an electrotherapy unit has a frayed cable and overdue calibration while a therapist leaves treatment notes incomplete until the end of the week."
+        },
+        arScenario: {
+          title: "سيناريو إكلينيكي — جهاز علاج كهربائي غير معاير وتأخر التوثيق",
+          body: "في مركز تأهيلي، يوجد كابل متآكل وتأخر في معايرة جهاز علاج كهربائي، بينما يؤجل معالج كتابة ملاحظات الجلسات حتى نهاية الأسبوع."
+        },
+        enTakeaways: [
+          "Part I (12 Standards) governs service infrastructure, safety, quality, records, and access.",
+          "Part II (10 Standards) governs practitioner ethics, scope, competence, documentation, teamwork, and fitness to practice.",
+          "Reporting hazards and keeping timely records protects both patients and professional standards."
+        ],
+        arTakeaways: [
+          "الجزء الأول (١٢ معياراً) يحكم بنية الخدمات والسلامة والجودة والسجلات والإتاحة.",
+          "الجزء الثاني (١٠ معايير) يحكم أخلاقيات الممارس ونطاق عمله وكفاءته والتوثيق والعمل الجماعي واللياقة للممارسة.",
+          "الإبلاغ عن المخاطر والتوثيق الفوري يحمي المرضى والمعايير المهنية معاً."
+        ],
+        quiz: [
+          {
+            enQ: "1. How many standards are in Part I (for PT Services) and Part II (for PT Practitioners) respectively?",
+            arQ: "١. كم عدد المعايير في الجزء الأول (لخدمات العلاج الطبيعي) والجزء الثاني (لممارسي العلاج الطبيعي) على الترتيب؟",
+            enOpts: [
+              "12 Service Standards and 10 Practitioner Standards",
+              "10 Service Standards and 12 Practitioner Standards",
+              "8 Service Standards and 8 Practitioner Standards",
+              "15 Service Standards and 6 Practitioner Standards"
+            ],
+            arOpts: [
+              "١٢ معياراً للخدمات و١٠ معايير للممارسين",
+              "١٠ معايير للخدمات و١٢ معياراً للممارسين",
+              "٨ معايير للخدمات و٨ معايير للممارسين",
+              "١٥ معياراً للخدمات و٦ معايير للممارسين"
+            ],
+            correct: 0,
+            enExp: "Part I covers 12 standards for Physical Therapy Services, and Part II covers 10 standards for Physical Therapy Practitioners.",
+            arExp: "الجزء الأول يضم ١٢ معياراً لخدمات العلاج الطبيعي، والجزء الثاني يضم ١٠ معايير لممارسي العلاج الطبيعي."
+          },
+          {
+            enQ: "2. Removing a faulty/uncalibrated device from use and logging a safety incident primarily reflects:",
+            arQ: "٢. إيقاف جهاز معطل أو غير معاير عن الاستخدام وتسجيل بلاغ سلامة يعكس أساساً:",
+            enOpts: [
+              "Equipment safety, quality/risk management, and practitioner duty of care",
+              "Ignoring facility maintenance to save time",
+              "Bypassing informed consent",
+              "Exceeding scope of practice"
+            ],
+            arOpts: [
+              "سلامة الأجهزة وإدارة الجودة والمخاطر وواجب الرعاية للممارس",
+              "تجاهل صيانة المرافق لتوفير الوقت",
+              "تجاوز الموافقة المستنيرة",
+              "تجاوز نطاق الممارسة المهنية"
+            ],
+            correct: 0,
+            enExp: "Safe equipment/environment (Service standards) and safe intervention & accountability (Practitioner standards) prevent patient injury.",
+            arExp: "سلامة الأجهزة والبيئة (معايير الخدمات) والتدخل الآمن والمساءلة (معايير الممارسين) تمنع إصابة المريض."
+          },
+          {
+            enQ: "3. Which Practitioner Standard focuses on staying within legal authority and recognized PT scope of practice?",
+            arQ: "٣. أي معيار للممارس يركز على الالتزام بالمسؤولية القانونية وحدود نطاق العلاج الطبيعي؟",
+            enOpts: [
+              "Legal compliance and scope-of-practice boundaries",
+              "Ignoring clinical documentation",
+              "Practicing while impaired without rest",
+              "Avoiding continuing education"
+            ],
+            arOpts: [
+              "الالتزام القانوني وحدود نطاق الممارسة المهنية",
+              "إهمال التوثيق الإكلينيكي",
+              "الممارسة رغم الإجهاد الشديد دون راحة",
+              "تجنب التعليم المستمر"
+            ],
+            correct: 0,
+            enExp: "Practitioners must uphold legal regulations and remain strictly within their qualified PT scope of practice.",
+            arExp: "يجب على الممارس الالتزام بالأنظمة القانونية والبقاء ضمن حدود نطاق العلاج الطبيعي المؤهل له."
+          }
+        ]
+      },
+      {
+        id: 6,
+        code: "M6",
+        enTitle: "Lecture 6: 18 PT Qualifications & Clinical/Ethical Decision Making",
+        arTitle: "المحاضرة ٦: ١٨ مؤهلاً لأخصائي العلاج الطبيعي وصناعة القرار الإكلينيكي والأخلاقي",
+        enSubtitle: "18 Essential Qualifications, 7-Step Decision Making Process, Shared Decision Making, Critical Thinking & Ethical Principles",
+        arSubtitle: "١٨ مؤهلاً أساسياً، خطوات اتخاذ القرار السبع، القرار التشاركي، التفكير النقدي والمبادئ الأخلاقية في القرار",
+        sections: [
+          {
+            enHeading: "18 Essential Qualifications of a Physical Therapist",
+            arHeading: "المؤهلات الـ ١٨ الأساسية لأخصائي العلاج الطبيعي",
+            enPoints: [
+              "A competent physical therapist combines academic mastery, movement science, clinical skills, communication, professionalism, and leadership across 18 essential qualifications:",
+              "1. Accredited PT degree & licensure/credentials. 2. Deep anatomy, biomechanics & kinesiology knowledge. 3. Pathology, physiology & movement dysfunction understanding. 4. Evidence-based clinical reasoning. 5. Comprehensive patient examination & differential screening. 6. Accurate PT diagnosis & prognosis.",
+              "7. Individualized goal setting & care planning. 8. Safe therapeutic exercise & manual/movement skills. 9. Safe electrophysical/modality application. 10. Assistive devices, orthotics/prosthetics & ergonomics skills. 11. Ongoing outcome measurement & plan modification. 12. Risk management & red-flag recognition.",
+              "13. Empathetic therapeutic communication. 14. Cultural humility & patient advocacy. 15. Ethical integrity & legal accountability. 16. Interprofessional collaboration. 17. Lifelong learning & research literacy. 18. Leadership, health promotion & prevention."
+            ],
+            arPoints: [
+              "يجمع أخصائي العلاج الطبيعي الكفء بين الإتقان الأكاديمي وعلوم الحركة والمهارات الإكلينيكية والتواصل والمهنية والقيادة عبر ١٨ مؤهلاً أساسياً:",
+              "١. شهادة معتمدة وترخيص مزاولة المهنة. ٢. إتقان التشريح والميكانيكا الحيوية والحركية. ٣. فهم الأمراض والفيزيولوجيا والخلل الحركي. ٤. التفكير الإكلينيكي المبني على الدليل. ٥. الفحص الشامل والاستبعاد/التحويل عند العلامات التحذيرية. ٦. التشخيص والتنبؤ العلاجي الطبيعي الدقيق.",
+              "٧. وضع أهداف فردية وخطة رعاية. ٨. مهارات التمارين العلاجية والتحريك اليدوي الآمن. ٩. الاستخدام الآمن للوسائل الفيزيائية/الكهربائية. ١٠. الأجهزة المساعدة والتقويمية والبيئة العملية (Ergonomics). ١١. قياس النتائج وتعديل الخطة باستمرار. ١٢. إدارة المخاطر والتعرف على العلامات الحمراء (Red Flags).",
+              "١٣. التواصل العلاجي المتعاطف. ١٤. الحساسية الثقافية والدفاع عن المريض. ١٥. النزاهة الأخلاقية والمساءلة القانونية. ١٦. العمل ضمن فريق متعدد التخصصات. ١٧. التعلم المستمر والوعي البحثي. ١٨. القيادة وتعزيز الصحة والوقاية."
+            ]
+          },
+          {
+            enHeading: "7-Step Decision Making Process, Shared Decision Making & Critical Thinking",
+            arHeading: "عملية اتخاذ القرار من ٧ خطوات، القرار التشاركي، التفكير النقدي والمبادئ الأخلاقية",
+            enPoints: [
+              "7-Step Decision Making Process: (1) Identify & clarify the problem/ethical issue; (2) Gather relevant clinical, patient & ethical facts; (3) Identify stakeholders & ethical principles/rules involved; (4) Generate & evaluate realistic options; (5) Weigh consequences, risks & benefits; (6) Select & implement the best reasoned action (with shared decision making); (7) Evaluate outcomes & reflect/document.",
+              "Shared Decision Making (SDM): Partnering with the patient/family by combining clinical evidence and PT expertise with the patient's values, preferences, goals, and lived context.",
+              "Critical Thinking & Ethical Principles: Questioning assumptions, avoiding cognitive biases (anchoring, confirmation bias), checking red flags, and grounding choices in Autonomy, Beneficence, Non-Maleficence, Justice, Veracity, and Confidentiality."
+            ],
+            arPoints: [
+              "خطوات اتخاذ القرار السبع: (١) تحديد المشكلة أو المعضلة الأخلاقية وتوضيحها؛ (٢) جمع الحقائق الإكلينيكية والخاصة بالمريض والأخلاقية؛ (٣) تحديد الأطراف المعنية والمبادئ/القواعد الأخلاقية؛ (٤) طرح وتقييم البدائل الواقعية؛ (٥) موازنة العواقب والمخاطر والفوائد؛ (٦) اختيار وتنفيذ القرار الأفضل بتشاركية؛ (٧) تقييم النتائج والتأمل والتوثيق.",
+              "صناعة القرار التشاركي (Shared Decision Making): شراكة حقيقية مع المريض/الأسرة تجمع بين الدليل العلمي وخبرة المعالج وبين قيم المريض وتفضيلاته وأهدافه وظروفه.",
+              "التفكير النقدي والمبادئ الأخلاقية: مساءلة الافتراضات، تجنب التحيزات المعرفية (كالتثبيت أو التحيز التأكيدي)، رصد العلامات الحمراء، والاستناد إلى الاستقلالية والإحسان وعدم الإضرار والعدالة والصدق والسرية."
+            ]
+          }
+        ],
+        enScenario: {
+          title: "Clinical Scenario — Red-Flag Back Pain & Competing Rehab Goals",
+          body: "A patient referred for routine lumbar exercise reports new saddle numbness and progressive leg weakness while wanting rapid gym return before an upcoming trip. Using critical thinking, the 7-step process, and shared decision making guides safe next steps."
+        },
+        arScenario: {
+          title: "سيناريو إكلينيكي — علامات تحذيرية في الظهر وتعارض الأهداف التأهيلية",
+          body: "مريض محوّل لتمارين قطنية روتينية يذكر خدراً جديداً في منطقة السرج وضعفاً متزايداً في الساق بينما يريد العودة السريعة للرياضة قبل سفر قريب. يساعد التفكير النقدي والخطوات السبع والقرار التشاركي في تحديد الخطوة الآمنة."
+        },
+        enTakeaways: [
+          "The 18 Qualifications span scientific foundations, hands-on PT skills, red-flag vigilance, ethics, teamwork, and lifelong growth.",
+          "Follow the 7-Step Decision Making Process and Critical Thinking to avoid bias and protect patient safety.",
+          "Use Shared Decision Making so treatment plans fit both clinical evidence and what matters most to the patient."
+        ],
+        arTakeaways: [
+          "المؤهلات الـ ١٨ تشمل الأسس العلمية والمهارات الحركية ورصد العلامات الحمراء والأخلاقيات والعمل الجماعي والتطور المستمر.",
+          "اتبع خطوات اتخاذ القرار السبع والتفكير النقدي لتجنب التحيز وحماية سلامة المريض.",
+          "اعتمد القرار التشاركي ليتوافق العلاج مع الدليل العلمي وما يهم المريض وأولوياته."
+        ],
+        quiz: [
+          {
+            enQ: "1. Which approach best describes Shared Decision Making (SDM) in physical therapy?",
+            arQ: "١. أي نهج يصف بدقة «صناعة القرار التشاركي (Shared Decision Making)» في العلاج الطبيعي؟",
+            enOpts: [
+              "Combining evidence-based PT clinical options with the patient's values, preferences, and goals",
+              "Letting the patient choose unsafe exercises without clinical guidance",
+              "Giving no options and enforcing a single rigid routine for everyone",
+              "Making decisions based solely on speed rather than patient priorities"
+            ],
+            arOpts: [
+              "الجمع بين خيارات العلاج الطبيعي المبنية على الدليل وبين قيم المريض وتفضيلاته وأهدافه",
+              "ترك المريض يختار تمارين غير آمنة دون توجيه إكلينيكي",
+              "عدم طرح أي خيارات وفرض برنامج واحد جامد على الجميع",
+              "اتخاذ القرار بناءً على السرعة فقط دون اعتبار لأولويات المريض"
+            ],
+            correct: 0,
+            enExp: "Shared decision making integrates clinical evidence and professional expertise with the patient's informed values and goals.",
+            arExp: "القرار التشاركي يدمج الدليل العلمي والخبرة المهنية مع قيم المريض المستنيرة وأهدافه."
+          },
+          {
+            enQ: "2. What is the logical early sequence in the 7-Step Decision Making Process?",
+            arQ: "٢. ما التسلسل المنطقي المبكر في عملية اتخاذ القرار من ٧ خطوات؟",
+            enOpts: [
+              "Identify & clarify the problem → Gather facts → Identify stakeholders/principles → Evaluate options & consequences",
+              "Select an option first → Ignore facts → Skip evaluation",
+              "Document outcomes before identifying the problem",
+              "Only list stakeholders without gathering clinical facts"
+            ],
+            arOpts: [
+              "تحديد المشكلة وتوضيحها ← جمع الحقائق ← تحديد الأطراف والمبادئ ← تقييم البدائل والعواقب",
+              "اختيار الحل أولاً ← تجاهل الحقائق ← تجاوز التقييم",
+              "توثيق النتائج قبل تحديد المشكلة",
+              "ذكر الأطراف فقط دون جمع الحقائق الإكلينيكية"
+            ],
+            correct: 0,
+            enExp: "Sound decision making starts by clarifying the issue, gathering relevant facts, identifying stakeholders/principles, and analyzing options and consequences.",
+            arExp: "اتخاذ القرار السليم يبدأ بتوضيح المشكلة، جمع الحقائق، تحديد الأطراف والمبادئ، ثم تحليل البدائل والعواقب."
+          },
+          {
+            enQ: "3. Among the 18 Qualifications of a physical therapist, why is recognizing red flags and applying critical thinking vital?",
+            arQ: "٣. ضمن المؤهلات الـ ١٨ لأخصائي العلاج الطبيعي، لماذا يُعد رصد العلامات الحمراء والتفكير النقدي أمراً حيوياً؟",
+            enOpts: [
+              "To catch serious non-mechanical/neurological signs early, avoid bias, and ensure safe timely referral or care",
+              "To replace anatomical and biomechanical knowledge",
+              "To shorten patient assessments to under 30 seconds",
+              "To avoid documenting clinical reasoning"
+            ],
+            arOpts: [
+              "لاكتشاف المؤشرات الخطيرة مبكراً، وتجنب التحيز، وضمان الإحالة أو الرعاية الآمنة في الوقت المناسب",
+              "لاستبدال معرفة التشريح والميكانيكا الحيوية",
+              "لاختصار التقييم في أقل من ٣٠ ثانية",
+              "لتجنب توثيق التفكير الإكلينيكي"
+            ],
+            correct: 0,
+            enExp: "Critical thinking and red-flag recognition safeguard patients by preventing missed serious pathology and guiding safe clinical action.",
+            arExp: "التفكير النقدي ورصد العلامات الحمراء يحميان المريض من إغفال الحالات الخطيرة ويوجهان المسار الآمن."
+          }
+        ]
+      }
+    ];
+
+    // UI Localization Dictionary (English LTR & Arabic RTL)
+    const UI_TEXT = {
+      en: {
+        dir: "ltr",
+        headerTitle: "PT Profession Ethics & Laws",
+        headerSubtitle: "Dr. Aya Khalil Lectures · Modules 1–6 Clinical Study Hub",
+        langBadge: "العربية (RTL)",
+        reportBtn: "Deliverable",
+        studentLabel: "Member:",
+        defaultMember: "Group 37 Member (Tap to edit)",
+        masteryLabel: "Modules Passed:",
+        scoreLabel: "Total Score:",
+        heroBadge: "Extracurricular Clinical Deliverable · جروب ٣٧",
+        heroTitle: "Physical Therapy Profession Ethics & Laws — Dr. Aya Khalil Lectures",
+        heroDesc: "Master all six core lectures with structured clinical summaries, real-world physical therapy scenarios, interactive case quizzes after every module, and an instant printable report for Group 37.",
+        overallProgressLabel: "Overall Curriculum Progress",
+        unlockedUpTo: (m) => `Unlocked up to Module ${m}`,
+        viewReportLink: "Export Summary →",
+        footerLeft: "Group 37 (جروب ٣٧) · Physical Therapy Ethics & Laws Study Companion",
+        footerRight: "Based on Lectures 1–6 by Dr. Aya Khalil · Progress saved locally",
+        lockedNoticeTitle: "Module Locked — Complete Previous Module Quiz to Unlock",
+        lockedNoticeBody: (prevCode) => `Please complete and submit the quiz for ${prevCode} first (or jump back to your current unlocked module) to follow the guided progression.`,
+        goToCurrentBtn: "Go to Current Module",
+        studyGuideBadge: "Structured Study Summary",
+        scenarioBadge: "Applied Clinical Scenario",
+        takeawaysTitle: "Key Clinical & Ethical Takeaways",
+        quizBadge: "Module Case Quiz",
+        quizSubtitle: "Answer all 3 scenario questions below. Each question is worth 10 points (30 points per module).",
+        submitQuizBtn: "Submit & Score Module Quiz",
+        retakeQuizBtn: "Retry Quiz",
+        nextModuleBtn: "Proceed to Next Module →",
+        viewDeliverableBtn: "Open Group 37 Deliverable Summary →",
+        answeredStatus: (a, t) => `Answered ${a} of ${t}`,
+        incompleteQuizMsg: "Please answer all 3 questions before submitting this module's quiz.",
+        scoreBanner: (score, max, passed) =>
+          passed
+            ? `Score: ${score} / ${max} pts — Module Completed! Next module unlocked.`
+            : `Score: ${score} / ${max} pts — Review takeaways above and retry to score higher.`,
+        explanationLabel: "Clinical Rationale:",
+        modalTitle: "Extracurricular Documentation & Score Summary",
+        labelMemberName: "Student / Contributor Name",
+        labelGroupTag: "Group / Section / Notes",
+        summarySheetHeading: "Group 37 (جروب ٣٧) — Ethics & Laws Completion Record",
+        thModule: "Module",
+        thStatus: "Status",
+        thScore: "Quiz Score",
+        statusCompleted: "Completed",
+        statusUnlocked: "In Progress",
+        statusLocked: "Locked",
+        digestTitle: "Deliverable Verification Note:",
+        digestBody: "Completed in the Group 37 (جروب ٣٧) interactive study hub covering Dr. Aya Khalil's Lectures 1–6: Bioethics & Four Principles, C-L-A-S-S & Personality Colors, Special Patients & Occasions, Research & Patient Rights/Responsibilities, International Standards (Services & Practitioners), and 18 Qualifications & Decision Making.",
+        resetProgressBtn: "Reset Progress",
+        copySummaryBtn: "Copy Shareable Text",
+        printSummaryBtn: "Print / Save PDF",
+        copiedFeedback: "Shareable Group 37 summary copied to clipboard!",
+        copyFallbackFeedback: "Summary text prepared below for copying.",
+        confirmResetText: "Reset all Group 37 quiz scores and module progress back to Module 1?",
+        cancelResetBtn: "Cancel",
+        confirmResetActionBtn: "Yes, Reset"
+      },
+      ar: {
+        dir: "rtl",
+        headerTitle: "أخلاقيات وقوانين مهنة العلاج الطبيعي",
+        headerSubtitle: "محاضرات د. آية خليل · المنصة التفاعلية للموديولات ١–٦",
+        langBadge: "English (LTR)",
+        reportBtn: "ملف التسليم",
+        studentLabel: "العضو:",
+        defaultMember: "عضو جروب ٣٧ (اضغط للتعديل)",
+        masteryLabel: "الموديولات المكتملة:",
+        scoreLabel: "إجمالي الدرجات:",
+        heroBadge: "نشاط إضافي وتوثيق دراسي · جروب ٣٧ (Group 37)",
+        heroTitle: "أخلاقيات وقوانين مهنة العلاج الطبيعي — محاضرات د. آية خليل",
+        heroDesc: "أتقن المحاضرات الست الأساسية عبر ملخصات إكلينيكية منظمة، وسيناريوهات علاج طبيعي تطبيقية، واختبارات حالات بعد كل موديول، وتقرير جاهز للطباعة والمشاركة لجروب ٣٧.",
+        overallProgressLabel: "نسبة إنجاز المنهج الكلي",
+        unlockedUpTo: (m) => `المتاح حتى الموديول ${m}`,
+        viewReportLink: "← تصدير التقرير",
+        footerLeft: "جروب ٣٧ (Group 37) · رفيق دراسة أخلاقيات وقوانين العلاج الطبيعي",
+        footerRight: "وفق محاضرات د. آية خليل (١–٦) · يتم حفظ التقدم تلقائياً على جهازك",
+        lockedNoticeTitle: "الموديول مقفل — أكمل اختبار الموديول السابق للفتح",
+        lockedNoticeBody: (prevCode) => `يرجى إتمام اختبار ${prevCode} أولاً للانتقال المتدرج المنظم بين الموديولات.`,
+        goToCurrentBtn: "الانتقال للموديول الحالي",
+        studyGuideBadge: "الملخص الدراسي المنظم",
+        scenarioBadge: "سيناريو إكلينيكي تطبيقي",
+        takeawaysTitle: "أهم النقاط الإكلينيكية والأخلاقية",
+        quizBadge: "اختبار حالات الموديول",
+        quizSubtitle: "أجب عن الأسئلة الثلاثة التالية. كل سؤال بـ ١٠ درجات (٣٠ درجة لكل موديول).",
+        submitQuizBtn: "تسليم وحساب درجة الاختبار",
+        retakeQuizBtn: "إعادة الاختبار",
+        nextModuleBtn: "← الانتقال للموديول التالي",
+        viewDeliverableBtn: "← فتح ملخص تسليم جروب ٣٧",
+        answeredStatus: (a, t) => `تمت إجابة ${a} من ${t}`,
+        incompleteQuizMsg: "يرجى الإجابة عن الأسئلة الثلاثة جميعاً قبل تسليم اختبار الموديول.",
+        scoreBanner: (score, max, passed) =>
+          passed
+            ? `الدرجة: ${score} / ${max} — تم إتمام الموديول وفتح الموديول التالي!`
+            : `الدرجة: ${score} / ${max} — راجع النقاط الأساسية أعلاه وأعد المحاولة لتحسين درجتك.`,
+        explanationLabel: "التفسير الإكلينيكي:",
+        modalTitle: "توثيق النشاط وملخص الدرجات — جروب ٣٧",
+        labelMemberName: "اسم الطالب / المشارك",
+        labelGroupTag: "المجموعة / الفرقة / ملاحظات",
+        summarySheetHeading: "سجل إنجاز جروب ٣٧ (Group 37) — أخلاقيات وقوانين المهنة",
+        thModule: "الموديول",
+        thStatus: "الحالة",
+        thScore: "درجة الاختبار",
+        statusCompleted: "مكتمل",
+        statusUnlocked: "قيد الدراسة",
+        statusLocked: "مقفل",
+        digestTitle: "ملاحظة توثيق التسليم:",
+        digestBody: "تم الإنجاز عبر المنصة التفاعلية لجروب ٣٧ (Group 37) لمحاضرات د. آية خليل (١–٦): البيوأخلاقيات والمبادئ الأربعة، بروتوكول C-L-A-S-S وألوان الشخصيات، الحالات والمواقف الخاصة، أخلاقيات البحث وحقوق ومسؤوليات المريض، المعايير الدولية للخدمات والممارسين، والمؤهلات الـ ١٨ وصناعة القرار.",
+        resetProgressBtn: "إعادة ضبط التقدم",
+        copySummaryBtn: "نسخ نص للمشاركة",
+        printSummaryBtn: "طباعة / حفظ PDF",
+        copiedFeedback: "تم نسخ ملخص جروب ٣٧ القابل للمشاركة إلى الحافظة!",
+        copyFallbackFeedback: "تم تجهيز نص الملخص للنسخ.",
+        confirmResetText: "هل تريد إعادة ضبط جميع درجات الاختبارات وتقدم جروب ٣٧ إلى الموديول الأول؟",
+        cancelResetBtn: "إلغاء",
+        confirmResetActionBtn: "نعم، إعادة الضبط"
+      }
+    };
+
+    // Application State
+    let appState = {
+      lang: "en",
+      dark: false,
+      activeModuleId: 1,
+      unlockedModuleId: 1,
+      memberName: "",
+      groupTag: "جروب ٣٧ (Group 37) · Physical Therapy",
+      // Per-module quiz state: { answers: { [qIdx]: optIdx }, submitted: boolean, score: number }
+      quizzes: {
+        1: { answers: {}, submitted: false, score: 0 },
+        2: { answers: {}, submitted: false, score: 0 },
+        3: { answers: {}, submitted: false, score: 0 },
+        4: { answers: {}, submitted: false, score: 0 },
+        5: { answers: {}, submitted: false, score: 0 },
+        6: { answers: {}, submitted: false, score: 0 }
+      },
+      quizValidationMsg: ""
+    };
+
+    /**
+     * Load persisted state from localStorage safely
+     */
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const parsed = JSON.parse(raw);
+        if (parsed && typeof parsed === "object") {
+          appState.lang = parsed.lang === "ar" ? "ar" : "en";
+          appState.dark = Boolean(parsed.dark);
+          appState.activeModuleId = Math.min(6, Math.max(1, Number(parsed.activeModuleId) || 1));
+          appState.unlockedModuleId = Math.min(6, Math.max(1, Number(parsed.unlockedModuleId) || 1));
+          appState.memberName = typeof parsed.memberName === "string" ? parsed.memberName : "";
+          appState.groupTag =
+            typeof parsed.groupTag === "string" && parsed.groupTag.trim()
+              ? parsed.groupTag
+              : "جروب ٣٧ (Group 37) · Physical Therapy";
+          if (parsed.quizzes && typeof parsed.quizzes === "object") {
+            for (let i = 1; i <= 6; i++) {
+              if (parsed.quizzes[i]) {
+                appState.quizzes[i] = {
+                  answers: parsed.quizzes[i].answers || {},
+                  submitted: Boolean(parsed.quizzes[i].submitted),
+                  score: Number(parsed.quizzes[i].score) || 0
+                };
+              }
+            }
+          }
+        }
+      } catch (err) {
+        console.warn("Unable to read saved state:", err);
+      }
+    }
+
+    /**
+     * Save current state to localStorage safely
+     */
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (err) {
+        console.warn("Unable to save state:", err);
+      }
+    }
+
+    /**
+     * Apply HTML dir, language, and dark mode classes
+     */
+    function applyEnvironmentSettings() {
+      const t = UI_TEXT[appState.lang];
+      document.documentElement.lang = appState.lang;
+      document.documentElement.dir = t.dir;
+
+      if (appState.dark) {
+        document.documentElement.classList.add("dark");
+        document.getElementById("sunIcon").classList.remove("hidden");
+        document.getElementById("moonIcon").classList.add("hidden");
+      } else {
+        document.documentElement.classList.remove("dark");
+        document.getElementById("sunIcon").classList.add("hidden");
+        document.getElementById("moonIcon").classList.remove("hidden");
+      }
+    }
+
+    /**
+     * Toggle English LTR / Arabic RTL
+     */
+    function toggleLanguage() {
+      appState.lang = appState.lang === "en" ? "ar" : "en";
+      appState.quizValidationMsg = "";
+      saveState();
+      renderAll();
+    }
+
+    /**
+     * Toggle Light / Dark Theme
+     */
+    function toggleTheme() {
+      appState.dark = !appState.dark;
+      saveState();
+      applyEnvironmentSettings();
+    }
+
+    /**
+     * Compute total score and completed module count
+     */
+    function getStats() {
+      let totalScore = 0;
+      let completedCount = 0;
+      for (let i = 1; i <= 6; i++) {
+        const q = appState.quizzes[i];
+        if (q && q.submitted) {
+          totalScore += Number(q.score) || 0;
+          completedCount += 1;
+        }
+      }
+      const maxScore = 180;
+      const pct = Math.round((completedCount / 6) * 100);
+      const scorePct = Math.round((totalScore / maxScore) * 100);
+      return { totalScore, maxScore, completedCount, pct, scorePct };
+    }
+
+    /**
+     * Render Header, Hero, and Telemetry Bar
+     */
+    function renderChrome() {
+      applyEnvironmentSettings();
+      const t = UI_TEXT[appState.lang];
+      const stats = getStats();
+
+      document.getElementById("headerTitle").textContent = t.headerTitle;
+      document.getElementById("headerSubtitle").textContent = t.headerSubtitle;
+      document.getElementById("langBadgeText").textContent = t.langBadge;
+      document.getElementById("reportBtnLabel").textContent = t.reportBtn;
+
+      document.getElementById("studentLabel").textContent = t.studentLabel;
+      document.getElementById("studentNameDisplay").textContent =
+        appState.memberName.trim() ? appState.memberName.trim() : t.defaultMember;
+
+      document.getElementById("masteryLabel").textContent = t.masteryLabel;
+      document.getElementById("masteryCount").textContent = `${stats.completedCount} / 6`;
+
+      document.getElementById("scoreLabel").textContent = t.scoreLabel;
+      document.getElementById("totalScoreDisplay").textContent =
+        `${stats.totalScore} / ${stats.maxScore} (${stats.scorePct}%)`;
+
+      document.getElementById("heroBadge").textContent = t.heroBadge;
+      document.getElementById("heroTitle").textContent = t.heroTitle;
+      document.getElementById("heroDesc").textContent = t.heroDesc;
+
+      document.getElementById("overallProgressLabel").textContent = t.overallProgressLabel;
+      document.getElementById("overallProgressPct").textContent = `${stats.pct}%`;
+      document.getElementById("overallProgressBar").style.width = `${stats.pct}%`;
+      document.getElementById("unlockedInfo").textContent = t.unlockedUpTo(appState.unlockedModuleId);
+      document.getElementById("viewReportLink").textContent = t.viewReportLink;
+
+      document.getElementById("footerLeft").textContent = t.footerLeft;
+      document.getElementById("footerRight").textContent = t.footerRight;
+    }
+
+    /**
+     * Render Module Tabs (Modules 1–6)
+     */
+    function renderModuleTabs() {
+      const container = document.getElementById("moduleTabsContainer");
+      const isAr = appState.lang === "ar";
+
+      container.innerHTML = MODULES_DATA.map((mod) => {
+        const isActive = mod.id === appState.activeModuleId;
+        const isUnlocked = mod.id <= appState.unlockedModuleId;
+        const qState = appState.quizzes[mod.id];
+        const isDone = qState && qState.submitted;
+
+        const title = isAr ? mod.arTitle : mod.enTitle;
+        const shortLabel = isAr ? `مـ ${mod.id}` : `Module ${mod.id}`;
+
+        let stateBadge = "";
+        if (isDone) {
+          stateBadge = `<span class="inline-flex items-center px-1.5 py-0.5 rounded-md text-[10px] font-extrabold bg-emerald-500/20 text-emerald-700 dark:text-emerald-300">${qState.score}/30</span>`;
+        } else if (!isUnlocked) {
+          stateBadge = `<svg class="w-3.5 h-3.5 opacity-65 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>`;
+        }
+
+        const activeClasses = isActive
+          ? "bg-teal-600 text-white border-teal-600 shadow-sm"
+          : isUnlocked
+          ? "bg-white dark:bg-slateink-900 text-slate-800 dark:text-slate-200 border-slate-200 dark:border-slate-700 hover:border-teal-400"
+          : "bg-slate-100/80 dark:bg-slate-900/50 text-slate-400 dark:text-slate-500 border-slate-200/70 dark:border-slate-800";
+
+        return `
+          <button
+            type="button"
+            onclick="selectModule(${mod.id})"
+            class="shrink-0 flex items-center gap-2 px-3.5 py-2.5 rounded-xl border text-xs font-bold transition ${activeClasses}"
+            aria-current="${isActive ? "page" : "false"}"
+          >
+            <span>${shortLabel}</span>
+            <span class="hidden md:inline max-w-[165px] truncate font-semibold opacity-95">${escapeHtml(title.replace(/^Lecture \d+:\s*|^المحاضرة [١-٦]:\s*/, ""))}</span>
+            ${stateBadge}
+          </button>
+        `;
+      }).join("");
+    }
+
+    /**
+     * Select a module tab
+     */
+    function selectModule(moduleId) {
+      appState.activeModuleId = moduleId;
+      appState.quizValidationMsg = "";
+      saveState();
+      renderAll();
+    }
+
+    /**
+     * Render Active Module Study Summary, Clinical Scenario, Takeaways & Quiz
+     */
+    function renderActiveModule() {
+      const workspace = document.getElementById("moduleWorkspace");
+      const t = UI_TEXT[appState.lang];
+      const isAr = appState.lang === "ar";
+      const mod = MODULES_DATA.find((m) => m.id === appState.activeModuleId) || MODULES_DATA[0];
+      const isUnlocked = mod.id <= appState.unlockedModuleId;
+      const qState = appState.quizzes[mod.id];
+
+      const title = isAr ? mod.arTitle : mod.enTitle;
+      const subtitle = isAr ? mod.arSubtitle : mod.enSubtitle;
+      const scenario = isAr ? mod.arScenario : mod.enScenario;
+      const takeaways = isAr ? mod.arTakeaways : mod.enTakeaways;
+
+      // Locked guard card if user clicks a future locked module
+      if (!isUnlocked) {
+        const prevCode = isAr ? `الموديول ${mod.id - 1}` : `Module ${mod.id - 1}`;
+        workspace.innerHTML = `
+          <div class="rounded-2xl bg-white dark:bg-slateink-900 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 text-center shadow-soft space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 flex items-center justify-center mx-auto">
+              <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+              </svg>
+            </div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">${t.lockedNoticeTitle}</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 max-w-md mx-auto">${t.lockedNoticeBody(prevCode)}</p>
+            <button
+              type="button"
+              onclick="selectModule(${appState.unlockedModuleId})"
+              class="mt-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-teal-600 hover:bg-teal-700 text-white transition"
+            >
+              ${t.goToCurrentBtn}
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      const sectionsHtml = mod.sections
+        .map((sec) => {
+          const heading = isAr ? sec.arHeading : sec.enHeading;
+          const points = isAr ? sec.arPoints : sec.enPoints;
+          return `
+            <div class="rounded-2xl bg-white dark:bg-slateink-900 border border-slate-200/90 dark:border-slate-800 p-4 sm:p-5 shadow-soft space-y-3">
+              <h4 class="text-sm sm:text-base font-extrabold text-teal-800 dark:text-teal-300 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-teal-500 shrink-0"></span>
+                <span>${escapeHtml(heading)}</span>
+              </h4>
+              <ul class="space-y-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                ${points
+                  .map(
+                    (pt) => `
+                  <li class="flex items-start gap-2.5">
+                    <span class="mt-1.5 w-1.5 h-1.5 rounded-full bg-slate-400 dark:bg-slate-500 shrink-0"></span>
+                    <span>${escapeHtml(pt)}</span>
+                  </li>
+                `
+                  )
+                  .join("")}
+              </ul>
+            </div>
+          `;
+        })
+        .join("");
+
+      const takeawaysHtml = takeaways
+        .map(
+          (item, idx) => `
+          <div class="flex items-start gap-2.5 bg-white/80 dark:bg-slateink-900/70 rounded-xl p-3 border border-teal-200/60 dark:border-teal-800/50">
+            <span class="w-5 h-5 rounded-full bg-teal-600 text-white text-[11px] font-extrabold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-medium leading-relaxed">${escapeHtml(item)}</p>
+          </div>
+        `
+        )
+        .join("");
+
+      const answeredCount = Object.keys(qState.answers || {}).length;
+      const totalQuestions = mod.quiz.length;
+
+      const quizQuestionsHtml = mod.quiz
+        .map((qItem, qIdx) => {
+          const qText = isAr ? qItem.arQ : qItem.enQ;
+          const opts = isAr ? qItem.arOpts : qItem.enOpts;
+          const selectedOpt = qState.answers[qIdx];
+          const rationale = isAr ? qItem.arExp : qItem.enExp;
+
+          const optionsHtml = opts
+            .map((optText, oIdx) => {
+              const isSelected = selectedOpt === oIdx;
+              let btnStyle =
+                "border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/50 text-slate-800 dark:text-slate-200 hover:border-teal-400";
+
+              if (qState.submitted) {
+                if (oIdx === qItem.correct) {
+                  btnStyle =
+                    "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/50 text-emerald-900 dark:text-emerald-200 font-semibold";
+                } else if (isSelected && oIdx !== qItem.correct) {
+                  btnStyle =
+                    "border-rose-500 bg-rose-50 dark:bg-rose-950/50 text-rose-900 dark:text-rose-200";
+                } else {
+                  btnStyle =
+                    "border-slate-200/70 dark:border-slate-800 bg-white dark:bg-slateink-900 text-slate-500 dark:text-slate-400 opacity-80";
+                }
+              } else if (isSelected) {
+                btnStyle =
+                  "border-teal-600 bg-teal-50 dark:bg-teal-950/50 text-teal-950 dark:text-teal-100 font-semibold ring-2 ring-teal-500/30";
+              }
+
+              const letter = isAr ? ["أ", "ب", "ج", "د"][oIdx] : ["A", "B", "C", "D"][oIdx];
+
+              return `
+                <button
+                  type="button"
+                  onclick="selectQuizOption(${mod.id}, ${qIdx}, ${oIdx})"
+                  class="w-full text-start p-3 sm:p-3.5 rounded-xl border transition flex items-start gap-3 text-xs sm:text-sm ${btnStyle}"
+                >
+                  <span class="w-6 h-6 rounded-lg border border-current/25 flex items-center justify-center text-xs font-extrabold shrink-0 mt-0.5">${letter}</span>
+                  <span class="leading-relaxed flex-1">${escapeHtml(optText)}</span>
+                </button>
+              `;
+            })
+            .join("");
+
+          const rationaleHtml = qState.submitted
+            ? `
+              <div class="mt-3 p-3 rounded-xl bg-slate-100/90 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                <span class="font-extrabold text-teal-700 dark:text-teal-300">${t.explanationLabel}</span>
+                ${escapeHtml(rationale)}
+              </div>
+            `
+            : "";
+
+          return `
+            <div class="rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slateink-900 p-4 space-y-2.5">
+              <div class="text-xs sm:text-sm font-extrabold text-slate-900 dark:text-white leading-snug">
+                ${escapeHtml(qText)}
+              </div>
+              <div class="space-y-2">
+                ${optionsHtml}
+              </div>
+              ${rationaleHtml}
+            </div>
+          `;
+        })
+        .join("");
+
+      const passedModule = qState.submitted && qState.score >= 20;
+      const scoreBannerHtml = qState.submitted
+        ? `
+          <div class="rounded-xl p-3.5 text-xs sm:text-sm font-extrabold flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 ${
+            passedModule
+              ? "bg-emerald-50 text-emerald-900 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-200 dark:border-emerald-800"
+              : "bg-amber-50 text-amber-900 border border-amber-200 dark:bg-amber-950/50 dark:text-amber-200 dark:border-amber-800"
+          }">
+            <span>${t.scoreBanner(qState.score, 30, passedModule)}</span>
+          </div>
+        `
+        : "";
+
+      const validationHtml = appState.quizValidationMsg
+        ? `
+          <div class="rounded-xl p-3 text-xs font-bold bg-rose-50 text-rose-800 border border-rose-200 dark:bg-rose-950/50 dark:text-rose-200 dark:border-rose-800">
+            ${escapeHtml(appState.quizValidationMsg)}
+          </div>
+        `
+        : "";
+
+      let nextActionHtml = "";
+      if (qState.submitted) {
+        if (mod.id < 6) {
+          nextActionHtml = `
+            <button
+              type="button"
+              onclick="advanceToNextModule(${mod.id})"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition"
+            >
+              ${t.nextModuleBtn}
+            </button>
+          `;
+        } else {
+          nextActionHtml = `
+            <button
+              type="button"
+              onclick="openDeliverableModal()"
+              class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-teal-700 hover:bg-teal-800 text-white shadow-sm transition"
+            >
+              ${t.viewDeliverableBtn}
+            </button>
+          `;
+        }
+      }
+
+      workspace.innerHTML = `
+        <!-- Module Header Card -->
+        <div class="rounded-2xl bg-white dark:bg-slateink-900 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-soft">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-teal-100 text-teal-800 dark:bg-teal-900/60 dark:text-teal-200">
+              ${t.studyGuideBadge} · ${mod.code}
+            </span>
+            <span class="text-xs font-bold text-slate-500 dark:text-slate-400">
+              ${qState.submitted ? `${qState.score} / 30 pts` : t.answeredStatus(answeredCount, totalQuestions)}
+            </span>
+          </div>
+          <h3 class="text-lg sm:text-2xl font-extrabold text-slate-900 dark:text-white leading-snug">
+            ${escapeHtml(title)}
+          </h3>
+          <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            ${escapeHtml(subtitle)}
+          </p>
+        </div>
+
+        <!-- Study Summary Grid -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          ${sectionsHtml}
+        </div>
+
+        <!-- Applied Clinical Scenario & Key Takeaways -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-6 rounded-2xl bg-amber-50/80 dark:bg-amber-950/25 border border-amber-200/80 dark:border-amber-800/50 p-4 sm:p-5 shadow-soft space-y-2">
+            <div class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-200/80 text-amber-900 dark:bg-amber-900/60 dark:text-amber-200">
+              ${t.scenarioBadge}
+            </div>
+            <h4 class="text-sm sm:text-base font-extrabold text-slate-900 dark:text-white">
+              ${escapeHtml(scenario.title)}
+            </h4>
+            <p class="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+              ${escapeHtml(scenario.body)}
+            </p>
+          </div>
+
+          <div class="lg:col-span-6 rounded-2xl bg-teal-50/70 dark:bg-teal-950/25 border border-teal-200/80 dark:border-teal-800/50 p-4 sm:p-5 shadow-soft space-y-2.5">
+            <h4 class="text-sm sm:text-base font-extrabold text-teal-900 dark:text-teal-200">
+              ${t.takeawaysTitle}
+            </h4>
+            <div class="space-y-2">
+              ${takeawaysHtml}
+            </div>
+          </div>
+        </div>
+
+        <!-- Interactive Module Case Quiz -->
+        <div id="moduleQuizSection" class="rounded-2xl bg-slate-100/80 dark:bg-slateink-900/80 border border-slate-200 dark:border-slate-800 p-4 sm:p-6 shadow-soft space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+            <div>
+              <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-slate-900 text-white dark:bg-teal-600 mb-1">
+                ${t.quizBadge}
+              </span>
+              <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">
+                ${escapeHtml(title)} — ${t.quizBadge}
+              </h4>
+              <p class="text-xs text-slate-600 dark:text-slate-400">
+                ${t.quizSubtitle}
+              </p>
+            </div>
+            <span class="text-xs font-extrabold text-teal-700 dark:text-teal-300 shrink-0">
+              ${t.answeredStatus(answeredCount, totalQuestions)}
+            </span>
+          </div>
+
+          <div class="space-y-3.5">
+            ${quizQuestionsHtml}
+          </div>
+
+          ${validationHtml}
+          ${scoreBannerHtml}
+
+          <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2">
+            <div class="flex flex-wrap items-center gap-2">
+              ${
+                !qState.submitted
+                  ? `
+                    <button
+                      type="button"
+                      onclick="submitModuleQuiz(${mod.id})"
+                      class="px-5 py-2.5 rounded-xl text-xs sm:text-sm font-extrabold bg-teal-600 hover:bg-teal-700 text-white shadow-sm transition"
+                    >
+                      ${t.submitQuizBtn}
+                    </button>
+                  `
+                  : `
+                    <button
+                      type="button"
+                      onclick="retryModuleQuiz(${mod.id})"
+                      class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-100 border border-slate-300 dark:border-slate-600 transition"
+                    >
+                      ${t.retakeQuizBtn}
+                    </button>
+                  `
+              }
+            </div>
+            ${nextActionHtml}
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * Handle selecting an answer option in a module quiz
+     */
+    function selectQuizOption(moduleId, qIdx, optIdx) {
+      const qState = appState.quizzes[moduleId];
+      if (!qState || qState.submitted) return;
+      qState.answers[qIdx] = optIdx;
+      appState.quizValidationMsg = "";
+      saveState();
+      renderAll();
+    }
+
+    /**
+     * Score the active module quiz and unlock the next module upon completion
+     */
+    function submitModuleQuiz(moduleId) {
+      const t = UI_TEXT[appState.lang];
+      const mod = MODULES_DATA.find((m) => m.id === moduleId);
+      const qState = appState.quizzes[moduleId];
+      if (!mod || !qState) return;
+
+      if (Object.keys(qState.answers).length < mod.quiz.length) {
+        appState.quizValidationMsg = t.incompleteQuizMsg;
+        renderAll();
+        return;
+      }
+
+      let score = 0;
+      mod.quiz.forEach((qItem, idx) => {
+        if (qState.answers[idx] === qItem.correct) {
+          score += 10;
+        }
+      });
+
+      qState.score = score;
+      qState.submitted = true;
+      appState.quizValidationMsg = "";
+
+      // Smoothly unlock next module when quiz is completed
+      if (moduleId < 6 && appState.unlockedModuleId < moduleId + 1) {
+        appState.unlockedModuleId = moduleId + 1;
+      }
+
+      saveState();
+      renderAll();
+    }
+
+    /**
+     * Allow retrying the current module quiz
+     */
+    function retryModuleQuiz(moduleId) {
+      appState.quizzes[moduleId] = {
+        answers: {},
+        submitted: false,
+        score: 0
+      };
+      appState.quizValidationMsg = "";
+      saveState();
+      renderAll();
+    }
+
+    /**
+     * Navigate to the next module
+     */
+    function advanceToNextModule(currentModuleId) {
+      if (currentModuleId < 6) {
+        appState.activeModuleId = currentModuleId + 1;
+        appState.quizValidationMsg = "";
+        saveState();
+        renderAll();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+    }
+
+    /**
+     * Open & populate the Group 37 Deliverable Modal
+     */
+    function openDeliverableModal() {
+      const modal = document.getElementById("deliverableModal");
+      const nameInput = document.getElementById("inputMemberName");
+      const groupInput = document.getElementById("inputGroupTag");
+
+      nameInput.value = appState.memberName;
+      groupInput.value = appState.groupTag;
+
+      // Live input listeners
+      nameInput.oninput = (e) => {
+        appState.memberName = e.target.value;
+        saveState();
+        renderChrome();
+        populateSummarySheet();
+      };
+      groupInput.oninput = (e) => {
+        appState.groupTag = e.target.value;
+        saveState();
+        populateSummarySheet();
+      };
+
+      document.getElementById("modalFeedbackBox").classList.add("hidden");
+      populateSummarySheet();
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    /**
+     * Close the Deliverable Modal
+     */
+    function closeDeliverableModal() {
+      const modal = document.getElementById("deliverableModal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    /**
+     * Populate the printable/shareable deliverable sheet inside the modal
+     */
+    function populateSummarySheet() {
+      const t = UI_TEXT[appState.lang];
+      const isAr = appState.lang === "ar";
+      const stats = getStats();
+
+      document.getElementById("modalTitle").textContent = t.modalTitle;
+      document.getElementById("labelMemberName").textContent = t.labelMemberName;
+      document.getElementById("labelGroupTag").textContent = t.labelGroupTag;
+      document.getElementById("summarySheetHeading").textContent = t.summarySheetHeading;
+      document.getElementById("thModule").textContent = t.thModule;
+      document.getElementById("thStatus").textContent = t.thStatus;
+      document.getElementById("thScore").textContent = t.thScore;
+      document.getElementById("digestTitle").textContent = t.digestTitle;
+      document.getElementById("digestBody").textContent = t.digestBody;
+      document.getElementById("resetProgressBtn").textContent = t.resetProgressBtn;
+      document.getElementById("copySummaryBtn").textContent = t.copySummaryBtn;
+      document.getElementById("printSummaryBtn").textContent = t.printSummaryBtn;
+
+      const memberStr = appState.memberName.trim() || (isAr ? "عضو جروب ٣٧" : "Group 37 Member");
+      const groupStr = appState.groupTag.trim() || "جروب ٣٧ (Group 37)";
+      document.getElementById("summaryMemberLine").textContent = `${memberStr} · ${groupStr}`;
+      document.getElementById("summaryTimestamp").textContent = new Date().toLocaleDateString(
+        isAr ? "ar-EG" : "en-US",
+        { year: "numeric", month: "short", day: "numeric" }
+      );
+      document.getElementById("summaryOverallBadge").textContent =
+        `${stats.totalScore} / ${stats.maxScore} (${stats.scorePct}%) · ${stats.completedCount}/6`;
+
+      const tbody = document.getElementById("summaryTableBody");
+      tbody.innerHTML = MODULES_DATA.map((mod) => {
+        const q = appState.quizzes[mod.id];
+        const modTitle = isAr ? mod.arTitle : mod.enTitle;
+        let statusText = t.statusLocked;
+        let statusClass = "text-slate-400 dark:text-slate-500";
+        let scoreText = `— / 30`;
+
+        if (q && q.submitted) {
+          statusText = t.statusCompleted;
+          statusClass = "text-emerald-700 dark:text-emerald-400 font-bold";
+          scoreText = `${q.score} / 30`;
+        } else if (mod.id <= appState.unlockedModuleId) {
+          statusText = t.statusUnlocked;
+          statusClass = "text-teal-700 dark:text-teal-400 font-semibold";
+        }
+
+        return `
+          <tr>
+            <td class="py-2 pe-3 font-semibold text-slate-800 dark:text-slate-200">${escapeHtml(modTitle)}</td>
+            <td class="py-2 px-3 ${statusClass}">${statusText}</td>
+            <td class="py-2 ps-3 text-end font-extrabold text-slate-900 dark:text-white">${scoreText}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    /**
+     * Build a clean plain-text summary for sharing via WhatsApp / Email / Docs
+     */
+    function buildShareableSummaryText() {
+      const isAr = appState.lang === "ar";
+      const stats = getStats();
+      const memberStr = appState.memberName.trim() || (isAr ? "عضو جروب ٣٧" : "Group 37 Member");
+      const groupStr = appState.groupTag.trim() || "جروب ٣٧ (Group 37)";
+
+      const lines = isAr
+        ? [
+            `📋 ملخص تسليم جروب ٣٧ — أخلاقيات وقوانين مهنة العلاج الطبيعي (د. آية خليل)`,
+            `👤 المشارك: ${memberStr} | ${groupStr}`,
+            `📊 إجمالي الدرجات: ${stats.totalScore} / ${stats.maxScore} (${stats.scorePct}%) | المكتمل: ${stats.completedCount}/6`,
+            `────────────────────────────`
+          ]
+        : [
+            `📋 Group 37 (جروب ٣٧) Deliverable — PT Profession Ethics & Laws (Dr. Aya Khalil)`,
+            `👤 Member: ${memberStr} | ${groupStr}`,
+            `📊 Total Score: ${stats.totalScore} / ${stats.maxScore} (${stats.scorePct}%) | Completed: ${stats.completedCount}/6`,
+            `────────────────────────────`
+          ];
+
+      MODULES_DATA.forEach((mod) => {
+        const q = appState.quizzes[mod.id];
+        const title = isAr ? mod.arTitle : mod.enTitle;
+        const scoreStr = q && q.submitted ? `${q.score}/30` : isAr ? "لم يُسلّم" : "Pending";
+        lines.push(`• ${title}: ${scoreStr}`);
+      });
+
+      return lines.join("\n");
+    }
+
+    /**
+     * Copy shareable text using execCommand fallback safe for iframes
+     */
+    function copyShareableSummary() {
+      const t = UI_TEXT[appState.lang];
+      const text = buildShareableSummaryText();
+      const feedbackEl = document.getElementById("modalFeedbackBox");
+      feedbackEl.classList.remove("hidden");
+
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        feedbackEl.textContent = ok ? t.copiedFeedback : `${t.copyFallbackFeedback}\n\n${text}`;
+      } catch (err) {
+        feedbackEl.textContent = `${t.copyFallbackFeedback}\n\n${text}`;
+      }
+    }
+
+    /**
+     * Show non-blocking confirmation banner for resetting progress
+     */
+    function resetAllProgress() {
+      const t = UI_TEXT[appState.lang];
+      document.getElementById("confirmResetText").textContent = t.confirmResetText;
+      document.getElementById("cancelResetBtn").textContent = t.cancelResetBtn;
+      document.getElementById("confirmResetActionBtn").textContent = t.confirmResetActionBtn;
+      document.getElementById("confirmResetBanner").classList.remove("hidden");
+    }
+
+    function cancelReset() {
+      document.getElementById("confirmResetBanner").classList.add("hidden");
+    }
+
+    function executeReset() {
+      appState.activeModuleId = 1;
+      appState.unlockedModuleId = 1;
+      appState.quizValidationMsg = "";
+      appState.quizzes = {
+        1: { answers: {}, submitted: false, score: 0 },
+        2: { answers: {}, submitted: false, score: 0 },
+        3: { answers: {}, submitted: false, score: 0 },
+        4: { answers: {}, submitted: false, score: 0 },
+        5: { answers: {}, submitted: false, score: 0 },
+        6: { answers: {}, submitted: false, score: 0 }
+      };
+      saveState();
+      document.getElementById("confirmResetBanner").classList.add("hidden");
+      closeDeliverableModal();
+      renderAll();
+    }
+
+    /**
+     * Escape HTML special characters safely
+     */
+    function escapeHtml(str) {
+      if (typeof str !== "string") return "";
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /**
+     * Master render cycle
+     */
+    function renderAll() {
+      renderChrome();
+      renderModuleTabs();
+      renderActiveModule();
+    }
+
+    // Initialize application on DOM ready
+    document.addEventListener("DOMContentLoaded", () => {
+      loadState();
+      renderAll();
+    });
+  </script>
+</body>
+</html>
